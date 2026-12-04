@@ -491,38 +491,16 @@
 </div>
 </details>
 
-<!-- ============================== The four homework assignments (Part II) ============================== -->
+<!-- ============================== Homework ============================== -->
 <details class="sec sec-hw" id="hw" open>
 <summary><h2>The four homework assignments (Part II)</h2></summary>
 <p class="for">Prepares you for Part II (optional extra credit, up to 10 points).</p>
-<h3>Topics</h3>
+
 <ul>
-  <li>HW1, Shakespeare (linked lists)</li>
-  <li>HW2, N-Queens (stack and backtracking)</li>
-  <li>HW3, Word range queries (AVL trees)</li>
-  <li>HW4, Six Degrees of Separation (graphs and BFS)</li>
+  <li>Part II asks short written questions about your own solutions to the four homework assignments: HW1 (Shakespeare), HW2 (N-Queens), HW3 (Word Range Queries) and HW4 (Six Degrees of Separation).</li>
+  <li>To prepare, reread your own code for each assignment, and make sure that you can explain in your own words how your solution works.</li>
+  <li>This section has no practice questions.</li>
 </ul>
-<div class="outcomes">
-<h4>Reason about</h4>
-<ul>
-  <li><details class="o"><summary>How to explain, in your own words, what the program had to do, how your solution used linked lists, what your data structure stored, and why a simpler approach was not enough</summary>
-    <div class="qq">In a singly linked list with a head pointer, how long does it take to insert a new node at the front? How long does it take to find a given word? Why?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Inserting at the front takes O(1): create the node, point it at the old head, and move the head pointer. Finding a word takes O(n) in the worst case, because the only way to reach a node is to walk from the head, one node at a time.</div></details>
-  </details></li>
-  <li><details class="o"><summary>How to explain, in your own words, what the program had to do, how your solution used a stack to place queens and to go back, and what makes a placement correct</summary>
-    <div class="qq">Two queens are at (row r1, column c1) and (row r2, column c2). How does a program check whether the two queens attack each other? What does backtracking mean in this problem?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The two queens attack each other when r1 = r2 (same row), or c1 = c2 (same column), or |r1 − r2| = |c1 − c2| (same diagonal). Backtracking means: when no safe square is left for the next queen, undo the most recent placement and try the next possibility for that queen.</div></details>
-  </details></li>
-  <li><details class="o"><summary>How to explain, in your own words, what the program had to do, how your solution used a balanced search tree to answer range queries, what each node stored, and why a simpler approach was not enough</summary>
-    <div class="qq">An AVL tree holds n words. About how many nodes does one insertion visit? Why is that number small even in the worst case?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">About log₂ n nodes. An insertion walks down one path from the root to the place of the new word, and then back up the same path to fix the balance. An AVL tree keeps its height at O(log n) by rotations, so the path is short for every order of insertions.</div></details>
-  </details></li>
-  <li><details class="o"><summary>How to explain, in your own words, what the program had to do, how your solution turned the data into a graph, and how it used BFS on that graph</summary>
-    <div class="qq">Your program is asked for the connection between two actors who cannot be connected at all. How does BFS show this?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">BFS from the first actor ends when its queue is empty. If the second actor was never visited, no path between the two actors exists, so the program must report that instead of printing a path.</div></details>
-  </details></li>
-</ul>
-</div>
 </details>
 
 <!-- ============================== Problem-solving and recursion ============================== -->
