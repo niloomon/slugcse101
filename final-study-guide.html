@@ -147,6 +147,29 @@
     background: var(--tint); border: 1px solid var(--line); border-radius: 5px;
   }
   .ans ol { margin: 2pt 0 4pt 0; padding-left: 20pt; }
+  /* Feedback buttons (same design as the CSE 140 page) */
+  .fb { margin: 5pt 0 0 0; font-size: 9.5pt; color: #555; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .fb button, .pagefb button {
+    font: inherit; cursor: pointer; background: #fff; color: inherit;
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 10px;
+  }
+  .fb button:hover, .pagefb button:hover { border-color: var(--accent); }
+  .fb button.chosen { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .fb button:disabled { cursor: default; }
+  .fb .report { margin-left: 8px; }
+  .fb .reportbox { flex-basis: 100%; display: flex; gap: 6px; flex-wrap: wrap; }
+  .fb .reportbox[hidden] { display: none; }
+  .fb .reportbox input {
+    flex: 1 1 220px; min-width: 0; font: inherit; padding: 3px 8px;
+    border: 1px solid var(--line); border-radius: 8px;
+  }
+  .pagefb { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 18px 0 8px 0; }
+  .pagefb h2 { font-size: 13pt; margin: 0 0 6px 0; }
+  .pagefb .fb { font-size: 10.5pt; }
+  .pagefb textarea {
+    display: block; width: 100%; box-sizing: border-box; min-height: 64px; margin: 10px 0 8px 0;
+    font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px;
+  }
   .fineprint { color: #666; font-size: 9pt; margin: 14px 0 0 0; }
 
   @media screen {
@@ -177,7 +200,7 @@
     .hero { padding: 16px 18px; }
   }
   @media print {
-    .toolbar, .screen-only { display: none !important; }
+    .toolbar, .screen-only, .fb { display: none !important; }
     .hero {
       padding-bottom: 6pt;
       border-bottom: 3pt solid #7a45e0;
@@ -268,73 +291,73 @@
 <ul>
   <li><details class="o"><summary>That your answer must say what the vertices and the edges are whenever the problem does not mention a graph</summary>
     <div class="qq">A problem gives a list of direct flights. Each line says "there is a direct flight from city X to city Y". The problem never uses the word graph. What are the vertices and what are the edges?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Each city is a vertex. Each line of the list is one directed edge (X, Y). The edges are directed because a flight from X to Y does not mean that there is a flight from Y to X. The graph is unweighted unless the problem also gives a price or a time for each flight.</div></details>
+    <details class="aa" data-item="part1 | That your answer must say what the vertices and the edges are whenever the problem does not mention a graph"><summary>Answer</summary><div class="ans">Each city is a vertex. Each line of the list is one directed edge (X, Y). The edges are directed because a flight from X to Y does not mean that there is a flight from Y to X. The graph is unweighted unless the problem also gives a price or a time for each flight.</div></details>
   </details></li>
   <li><details class="o"><summary>What each of the five parts must contain, and how many points each part is worth</summary>
     <div class="qq">Which of the five parts is worth the most points, and what makes that part easy to grade?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The pseudocode is worth 20 of the 50 points. Number every line, show loops by indentation, and write each step precisely enough that a reader does not have to guess what it does. The main idea (10 points) is a few sentences that explain your approach and say what the vertices and the edges are. The running-time analysis is worth 10 points, the edge cases are worth 5 points and the trace is worth 5 points.</div></details>
+    <details class="aa" data-item="part1 | What each of the five parts must contain, and how many points each part is worth"><summary>Answer</summary><div class="ans">The pseudocode is worth 20 of the 50 points. Number every line, show loops by indentation, and write each step precisely enough that a reader does not have to guess what it does. The main idea (10 points) is a few sentences that explain your approach and say what the vertices and the edges are. The running-time analysis is worth 10 points, the edge cases are worth 5 points and the trace is worth 5 points.</div></details>
   </details></li>
   <li><details class="o"><summary>That an algorithm or data structure that was taught in class can be used by name, without writing its pseudocode</summary>
     <div class="qq">Your solution uses BFS. Do you have to write the pseudocode of BFS?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">No. You can write one line such as "Run BFS on G from s to get the pred and visited arrays" and then use those arrays in the lines that follow. The same holds for DFS, Dijkstra's algorithm, sorting, and the other algorithms and data structures from class.</div></details>
+    <details class="aa" data-item="part1 | That an algorithm or data structure that was taught in class can be used by name, without writing its pseudocode"><summary>Answer</summary><div class="ans">No. You can write one line such as "Run BFS on G from s to get the pred and visited arrays" and then use those arrays in the lines that follow. The same holds for DFS, Dijkstra's algorithm, sorting, and the other algorithms and data structures from class.</div></details>
   </details></li>
   <li><details class="o"><summary>That a correct brute-force solution can receive full credit</summary>
     <div class="qq">You have a correct solution that runs in O(n³) time, and you suspect that a faster solution exists. Can your solution receive full credit?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Yes. If the algorithm is correct and its running-time analysis is correct, the answer can receive full credit. Write the simple, correct solution first. A faster solution that is wrong or unclear loses points.</div></details>
+    <details class="aa" data-item="part1 | That a correct brute-force solution can receive full credit"><summary>Answer</summary><div class="ans">Yes. If the algorithm is correct and its running-time analysis is correct, the answer can receive full credit. Write the simple, correct solution first. A faster solution that is wrong or unclear loses points.</div></details>
   </details></li>
   <li><details class="o"><summary>What n and m stand for, and how to relate them to the input when the problem does not define them</summary>
     <div class="qq">The input is a list of k lines. Each line says "X and Y are friends". The list mentions p different people. What are n and m?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The people are the vertices, so n = p. Each line is one edge, so m = k (or less than k, if the same pair is listed more than once). Say this in your analysis, because the grader needs to know what n and m mean.</div></details>
+    <details class="aa" data-item="part1 | What n and m stand for, and how to relate them to the input when the problem does not define them"><summary>Answer</summary><div class="ans">The people are the vertices, so n = p. Each line is one edge, so m = k (or less than k, if the same pair is listed more than once). Say this in your analysis, because the grader needs to know what n and m mean.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>The adjacency list of a graph that is given as a list of edges</summary>
     <div class="qq">An undirected graph has the vertices A, B, C, D and the edges (A, B), (A, C), (C, D). Write its adjacency list.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A: B, C.<br>B: A.<br>C: A, D.<br>D: C.<br>Every undirected edge appears twice, once in the list of each of its two end vertices.</div></details>
+    <details class="aa" data-item="part1 | The adjacency list of a graph that is given as a list of edges"><summary>Answer</summary><div class="ans">A: B, C.<br>B: A.<br>C: A, D.<br>D: C.<br>Every undirected edge appears twice, once in the list of each of its two end vertices.</div></details>
   </details></li>
   <li><details class="o"><summary>A path from s to another vertex, read from the pred array</summary>
     <div class="qq">BFS from s produced pred[t] = c, pred[c] = a and pred[a] = s. What is the path from s to t, and how many edges does it have?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Start at t and follow pred until you reach s: t, c, a, s. Reverse that list to get the path s → a → c → t. The path has 3 edges, so d[t] = 3.</div></details>
+    <details class="aa" data-item="part1 | A path from s to another vertex, read from the pred array"><summary>Answer</summary><div class="ans">Start at t and follow pred until you reach s: t, c, a, s. Reverse that list to get the path s → a → c → t. The path has 3 edges, so d[t] = 3.</div></details>
   </details></li>
   <li><details class="o"><summary>The total running time of an algorithm, as the sum of the running times of its numbered steps</summary>
     <div class="qq">Step 1 builds an adjacency list from a list of m edges on n vertices. Step 2 runs BFS. Step 3 loops once over all vertices and does a constant amount of work for each vertex. What is the total running time, and what must the written analysis show?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Step 1 takes O(n + m): O(n) to create the empty lists and O(1) for each edge. Step 2 takes O(n + m), as shown in class. Step 3 takes O(n). The total is O(n + m). Writing only the final "O(n + m)" is not accepted: the analysis must give the running time of each step and the reason for it.</div></details>
+    <details class="aa" data-item="part1 | The total running time of an algorithm, as the sum of the running times of its numbered steps"><summary>Answer</summary><div class="ans">Step 1 takes O(n + m): O(n) to create the empty lists and O(1) for each edge. Step 2 takes O(n + m), as shown in class. Step 3 takes O(n). The total is O(n + m). Writing only the final "O(n + m)" is not accepted: the analysis must give the running time of each step and the reason for it.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of a loop over every vertex and every neighbor of that vertex</summary>
     <div class="qq">A graph is stored as an adjacency list. An outer loop goes over every vertex u. An inner loop goes over every neighbor v of u and does a constant amount of work. What is the running time in an undirected graph?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">For one vertex u, the inner loop runs degree(u) times. Added up over all vertices, the degrees sum to 2m, because every edge is counted at both of its end vertices. Together with the O(n) for the outer loop itself, the total is O(n + m). The total is O(n²) only when the graph is dense.</div></details>
+    <details class="aa" data-item="part1 | The running time of a loop over every vertex and every neighbor of that vertex"><summary>Answer</summary><div class="ans">For one vertex u, the inner loop runs degree(u) times. Added up over all vertices, the degrees sum to 2m, because every edge is counted at both of its end vertices. Together with the O(n) for the outer loop itself, the total is O(n + m). The total is O(n²) only when the graph is dense.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of a loop over every pair of vertices</summary>
     <div class="qq">An algorithm does a constant amount of work for every pair of different vertices (u, v). What is its running time?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">There are n(n − 1)/2 pairs of different vertices, so the running time is O(n²).</div></details>
+    <details class="aa" data-item="part1 | The running time of a loop over every pair of vertices"><summary>Answer</summary><div class="ans">There are n(n − 1)/2 pairs of different vertices, so the running time is O(n²).</div></details>
   </details></li>
   <li><details class="o"><summary>The order in which BFS takes vertices out of the queue, and the d and pred values that BFS computes</summary>
     <div class="qq">An undirected graph has the edges (A, B), (A, C), (B, D), (C, D), (D, E). Run BFS from A. Neighbors are taken in alphabetical order. Give the order in which the vertices leave the queue, and give d and pred for every vertex.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Order: A, B, C, D, E.<br>d[A] = 0, d[B] = 1, d[C] = 1, d[D] = 2, d[E] = 3.<br>pred[B] = A, pred[C] = A, pred[D] = B, pred[E] = D, and pred[A] is null.<br>D is reached first from B, so pred[D] is B and not C.</div></details>
+    <details class="aa" data-item="part1 | The order in which BFS takes vertices out of the queue, and the d and pred values that BFS computes"><summary>Answer</summary><div class="ans">Order: A, B, C, D, E.<br>d[A] = 0, d[B] = 1, d[C] = 1, d[D] = 2, d[E] = 3.<br>pred[B] = A, pred[C] = A, pred[D] = B, pred[E] = D, and pred[A] is null.<br>D is reached first from B, so pred[D] is B and not C.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>Whether a relationship is modelled better by undirected or directed edges, and by unweighted or weighted edges</summary>
     <div class="qq">Friendship on a social network goes both ways. "Follows" goes one way. Road segments have lengths. Which kind of edge fits each of the three?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Friendship: an undirected, unweighted edge, because (u, v) and (v, u) mean the same thing. Follows: a directed, unweighted edge, because u can follow v without v following u. Road segments: weighted edges, where the weight of an edge is the length of the road segment.</div></details>
+    <details class="aa" data-item="part1 | Whether a relationship is modelled better by undirected or directed edges, and by unweighted or weighted edges"><summary>Answer</summary><div class="ans">Friendship: an undirected, unweighted edge, because (u, v) and (v, u) mean the same thing. Follows: a directed, unweighted edge, because u can follow v without v following u. Road segments: weighted edges, where the weight of an edge is the length of the road segment.</div></details>
   </details></li>
   <li><details class="o"><summary>Which algorithm from class fits a task</summary>
     <div class="qq">Name the algorithm from class that fits each task. (a) Decide whether vertex t can be reached from vertex s. (b) Find a path from s to t with the fewest edges in an unweighted graph. (c) Find the cheapest path from s to t when no edge has a negative weight. (d) Put tasks in an order in which every task comes after the tasks that it depends on.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(a) BFS or DFS from s, followed by a check of whether t was visited. (b) BFS from s, followed by following pred back from t. (c) Dijkstra's algorithm from s. (d) Topological sort, using the DFS finish times.</div></details>
+    <details class="aa" data-item="part1 | Which algorithm from class fits a task"><summary>Answer</summary><div class="ans">(a) BFS or DFS from s, followed by a check of whether t was visited. (b) BFS from s, followed by following pred back from t. (c) Dijkstra's algorithm from s. (d) Topological sort, using the DFS finish times.</div></details>
   </details></li>
   <li><details class="o"><summary>When a problem needs only loops over the vertices and their adjacency lists, and no traversal</summary>
     <div class="qq">An undirected graph is stored as an adjacency list. Find a vertex that has the largest number of neighbors. Does this need BFS or DFS?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">No. The degree of a vertex is the length of its adjacency list. Loop over all vertices, compute the length of each list, and remember the vertex with the longest list. The loop looks at every list once, so the running time is O(n + m).</div></details>
+    <details class="aa" data-item="part1 | When a problem needs only loops over the vertices and their adjacency lists, and no traversal"><summary>Answer</summary><div class="ans">No. The degree of a vertex is the length of its adjacency list. Loop over all vertices, compute the length of each list, and remember the vertex with the longest list. The loop looks at every list once, so the running time is O(n + m).</div></details>
   </details></li>
   <li><details class="o"><summary>Which unusual inputs a graph algorithm has to handle</summary>
     <div class="qq">Name five edge cases that are worth checking for almost every graph problem.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(1) The graph has no vertices. (2) The graph has exactly one vertex. (3) The graph has vertices but no edges. (4) The graph is not connected, so some vertices cannot be reached from the start vertex. (5) A vertex that the question names, such as the start or the target, is not in the graph, or the start and the target are the same vertex. When your algorithm builds the graph from a list, also think about a pair that is listed twice and about a pair (v, v) that joins a vertex to itself. For each case, say what your algorithm returns.</div></details>
+    <details class="aa" data-item="part1 | Which unusual inputs a graph algorithm has to handle"><summary>Answer</summary><div class="ans">(1) The graph has no vertices. (2) The graph has exactly one vertex. (3) The graph has vertices but no edges. (4) The graph is not connected, so some vertices cannot be reached from the start vertex. (5) A vertex that the question names, such as the start or the target, is not in the graph, or the start and the target are the same vertex. When your algorithm builds the graph from a list, also think about a pair that is listed twice and about a pair (v, v) that joins a vertex to itself. For each case, say what your algorithm returns.</div></details>
   </details></li>
   <li><details class="o"><summary>How to write a full five-part answer to a graph problem</summary>
     <div class="qq">A club has a list of pairs "X knows Y". Knowing is mutual. A message that is given to one member is passed on to every member that this member knows, and so on. Given the list and a member s, determine whether a message that is given to s reaches every member of the club. Write the main idea, the pseudocode, the running-time analysis and the edge cases. Then trace your algorithm on this input: members A, B, C, D, E; pairs (A, B), (B, C), (D, E); s = A.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans"><b>Main idea.</b> Build an undirected graph. Each member is a vertex, and each pair "X knows Y" is an edge (X, Y). The message reaches exactly the vertices that can be reached from s. Run BFS from s and check whether every vertex was visited.<br><b>Pseudocode.</b><ol><li>Create an adjacency list adj with one empty list for every member.</li><li>For each pair (X, Y) in the input list:<br>&nbsp;&nbsp;&nbsp;(a) add Y to adj[X]<br>&nbsp;&nbsp;&nbsp;(b) add X to adj[Y]</li><li>Run BFS on the graph from s to get the visited array.</li><li>For each member v:<br>&nbsp;&nbsp;&nbsp;(a) if visited[v] is false, return "no"</li><li>Return "yes".</li></ol><b>Running-time analysis.</b> Let n be the number of members and m the number of pairs. Step 1 takes O(n). Step 2 does a constant amount of work for each pair, so it takes O(m). Step 3 is BFS, which takes O(n + m), as shown in class. Step 4 looks at each member once, so it takes O(n). Step 5 takes O(1). The total is O(n + m).<br><b>Edge cases.</b> If s is the only member, the answer is "yes". If some other member appears in no pair, the answer is "no". If the list of pairs is empty and the club has two or more members, the answer is "no". A pair that is listed twice does no harm, because BFS skips a vertex that was already visited. If s is not a member of the club, the algorithm reports an error.<br><b>Trace.</b> After step 2: adj[A] = [B], adj[B] = [A, C], adj[C] = [B], adj[D] = [E], adj[E] = [D]. Step 3: BFS from A visits A, then B, then C. D and E are never visited. Step 4: A, B and C are visited, and visited[D] is false, so the algorithm returns "no".</div></details>
+    <details class="aa" data-item="part1 | How to write a full five-part answer to a graph problem"><summary>Answer</summary><div class="ans"><b>Main idea.</b> Build an undirected graph. Each member is a vertex, and each pair "X knows Y" is an edge (X, Y). The message reaches exactly the vertices that can be reached from s. Run BFS from s and check whether every vertex was visited.<br><b>Pseudocode.</b><ol><li>Create an adjacency list adj with one empty list for every member.</li><li>For each pair (X, Y) in the input list:<br>&nbsp;&nbsp;&nbsp;(a) add Y to adj[X]<br>&nbsp;&nbsp;&nbsp;(b) add X to adj[Y]</li><li>Run BFS on the graph from s to get the visited array.</li><li>For each member v:<br>&nbsp;&nbsp;&nbsp;(a) if visited[v] is false, return "no"</li><li>Return "yes".</li></ol><b>Running-time analysis.</b> Let n be the number of members and m the number of pairs. Step 1 takes O(n). Step 2 does a constant amount of work for each pair, so it takes O(m). Step 3 is BFS, which takes O(n + m), as shown in class. Step 4 looks at each member once, so it takes O(n). Step 5 takes O(1). The total is O(n + m).<br><b>Edge cases.</b> If s is the only member, the answer is "yes". If some other member appears in no pair, the answer is "no". If the list of pairs is empty and the club has two or more members, the answer is "no". A pair that is listed twice does no harm, because BFS skips a vertex that was already visited. If s is not a member of the club, the algorithm reports an error.<br><b>Trace.</b> After step 2: adj[A] = [B], adj[B] = [A, C], adj[C] = [B], adj[D] = [E], adj[E] = [D]. Step 3: BFS from A visits A, then B, then C. D and E are never visited. Step 4: A, B and C are visited, and visited[D] is false, so the algorithm returns "no".</div></details>
   </details></li>
 </ul>
 </div>
@@ -363,129 +386,129 @@
 <ul>
   <li><details class="o"><summary>What each word in the topic line means</summary>
     <div class="qq">What is a simple graph? What is a directed acyclic graph (DAG)? When is an undirected graph connected?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A simple graph has no parallel edges (two edges between the same pair of vertices) and no self-loops (an edge from a vertex to itself). A DAG is a directed graph that has no cycles. An undirected graph is connected when every vertex can be reached from every other vertex.</div></details>
+    <details class="aa" data-item="graphs | What each word in the topic line means"><summary>Answer</summary><div class="ans">A simple graph has no parallel edges (two edges between the same pair of vertices) and no self-loops (an edge from a vertex to itself). A DAG is a directed graph that has no cycles. An undirected graph is connected when every vertex can be reached from every other vertex.</div></details>
   </details></li>
   <li><details class="o"><summary>What the degree, the in-degree and the out-degree of a vertex are, and what sources and sinks are</summary>
     <div class="qq">A directed graph has the edges (a, b), (a, c), (b, c). Give the in-degree and the out-degree of every vertex. Which vertices are sources and which are sinks?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">a: in-degree 0, out-degree 2. b: in-degree 1, out-degree 1. c: in-degree 2, out-degree 0. A source is a vertex with in-degree 0, so a is the only source. A sink is a vertex with out-degree 0, so c is the only sink.</div></details>
+    <details class="aa" data-item="graphs | What the degree, the in-degree and the out-degree of a vertex are, and what sources and sinks are"><summary>Answer</summary><div class="ans">a: in-degree 0, out-degree 2. b: in-degree 1, out-degree 1. c: in-degree 2, out-degree 0. A source is a vertex with in-degree 0, so a is the only source. A sink is a vertex with out-degree 0, so c is the only sink.</div></details>
   </details></li>
   <li><details class="o"><summary>How the length of a path is measured in an unweighted graph and in a weighted graph</summary>
     <div class="qq">A path uses three edges with the weights 1.2, 1.4 and 4.5. What is the length of the path when the graph is treated as unweighted? What is its length when the weights count?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Unweighted: 3, the number of edges. Weighted: 1.2 + 1.4 + 4.5 = 7.1, the sum of the weights.</div></details>
+    <details class="aa" data-item="graphs | How the length of a path is measured in an unweighted graph and in a weighted graph"><summary>Answer</summary><div class="ans">Unweighted: 3, the number of edges. Weighted: 1.2 + 1.4 + 4.5 = 7.1, the sum of the weights.</div></details>
   </details></li>
   <li><details class="o"><summary>What a cycle is, and what it means that one vertex is reachable from another</summary>
     <div class="qq">What is a cycle? When is vertex v reachable from vertex u?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A cycle is a path that begins and ends at the same vertex. Vertex v is reachable from vertex u when a path from u to v exists.</div></details>
+    <details class="aa" data-item="graphs | What a cycle is, and what it means that one vertex is reachable from another"><summary>Answer</summary><div class="ans">A cycle is a path that begins and ends at the same vertex. Vertex v is reachable from vertex u when a path from u to v exists.</div></details>
   </details></li>
   <li><details class="o"><summary>What a tree is, and how many edges a tree has</summary>
     <div class="qq">A graph is a tree with 8 vertices. How many edges does it have? What happens when one more edge is added between two of its vertices?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A tree is a connected graph in which there is exactly one path between any two vertices. A tree has |V| − 1 edges, so this tree has 7 edges, and it has no cycle. Adding one more edge creates a cycle.</div></details>
+    <details class="aa" data-item="graphs | What a tree is, and how many edges a tree has"><summary>Answer</summary><div class="ans">A tree is a connected graph in which there is exactly one path between any two vertices. A tree has |V| − 1 edges, so this tree has 7 edges, and it has no cycle. Adding one more edge creates a cycle.</div></details>
   </details></li>
   <li><details class="o"><summary>How much memory each representation needs</summary>
     <div class="qq">An undirected graph has 1,000 vertices and 3,000 edges. How many entries does its adjacency matrix have, and about how many entries does its adjacency list have?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The matrix has 1,000 × 1,000 = 1,000,000 entries: Θ(|V|²). The adjacency list has 1,000 lists that hold 6,000 entries in total, because each undirected edge is stored twice: Θ(|V| + |E|). The adjacency list needs far less memory here, because the graph is sparse: |E| is much smaller than |V|².</div></details>
+    <details class="aa" data-item="graphs | How much memory each representation needs"><summary>Answer</summary><div class="ans">The matrix has 1,000 × 1,000 = 1,000,000 entries: Θ(|V|²). The adjacency list has 1,000 lists that hold 6,000 entries in total, because each undirected edge is stored twice: Θ(|V| + |E|). The adjacency list needs far less memory here, because the graph is sparse: |E| is much smaller than |V|².</div></details>
   </details></li>
   <li><details class="o"><summary>Which questions each representation answers quickly</summary>
     <div class="qq">Which representation answers "is (u, v) an edge?" faster? Which representation lists all neighbors of u faster?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The adjacency matrix answers "is (u, v) an edge?" in O(1), by looking at entry (u, v). The adjacency list has to scan the list of u, which takes O(degree(u)). To list all neighbors of u, the adjacency list takes O(degree(u)), and the matrix has to scan a whole row, which takes Θ(|V|).</div></details>
+    <details class="aa" data-item="graphs | Which questions each representation answers quickly"><summary>Answer</summary><div class="ans">The adjacency matrix answers "is (u, v) an edge?" in O(1), by looking at entry (u, v). The adjacency list has to scan the list of u, which takes O(degree(u)). To list all neighbors of u, the adjacency list takes O(degree(u)), and the matrix has to scan a whole row, which takes Θ(|V|).</div></details>
   </details></li>
   <li><details class="o"><summary>What one run of BFS from a source vertex s finds</summary>
     <div class="qq">Name the two jobs that one run of BFS from s does.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">First, BFS is a traversal: it visits every vertex that can be reached from s exactly once, level by level (first the vertices 1 edge away from s, then the vertices 2 edges away, and so on). Second, BFS is a shortest-path algorithm for unweighted graphs: d[v] is the fewest edges on any path from s to v, and following pred from v back to s gives such a path.</div></details>
+    <details class="aa" data-item="graphs | What one run of BFS from a source vertex s finds"><summary>Answer</summary><div class="ans">First, BFS is a traversal: it visits every vertex that can be reached from s exactly once, level by level (first the vertices 1 edge away from s, then the vertices 2 edges away, and so on). Second, BFS is a shortest-path algorithm for unweighted graphs: d[v] is the fewest edges on any path from s to v, and following pred from v back to s gives such a path.</div></details>
   </details></li>
   <li><details class="o"><summary>Why BFS marks the vertices that it has already visited</summary>
     <div class="qq">BFS runs on a graph that has a cycle, and it does not mark visited vertices (no colours and no visited array). What goes wrong?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A vertex is put into the queue again every time one of its neighbors is processed. Vertices are processed more than once, and on a cycle BFS never stops. Marking a vertex when it first enters the queue makes sure that every vertex enters the queue only once.</div></details>
+    <details class="aa" data-item="graphs | Why BFS marks the vertices that it has already visited"><summary>Answer</summary><div class="ans">A vertex is put into the queue again every time one of its neighbors is processed. Vertices are processed more than once, and on a cycle BFS never stops. Marking a vertex when it first enters the queue makes sure that every vertex enters the queue only once.</div></details>
   </details></li>
   <li><details class="o"><summary>What d[v] and pred[v] mean after BFS</summary>
     <div class="qq">After BFS from s, d[v] = 3 and pred[v] = u. Vertex w was never visited. What do these three facts tell you?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The shortest path from s to v has 3 edges. On that path, u is the vertex just before v: u is the vertex from which BFS first reached v. Vertex w cannot be reached from s, so d[w] is still ∞.</div></details>
+    <details class="aa" data-item="graphs | What d[v] and pred[v] mean after BFS"><summary>Answer</summary><div class="ans">The shortest path from s to v has 3 edges. On that path, u is the vertex just before v: u is the vertex from which BFS first reached v. Vertex w cannot be reached from s, so d[w] is still ∞.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of BFS, which you may state without proof in Part I</summary>
     <div class="qq">What is the running time of BFS on a graph that is stored as an adjacency list? Where do the two terms come from?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">O(|V| + |E|), also written O(n + m). Every vertex enters and leaves the queue once, which is O(|V|) work in total. At every vertex, BFS checks all neighbors of that vertex, which adds up to O(|E|) over the whole run.</div></details>
+    <details class="aa" data-item="graphs | The running time of BFS, which you may state without proof in Part I"><summary>Answer</summary><div class="ans">O(|V| + |E|), also written O(n + m). Every vertex enters and leaves the queue once, which is O(|V|) work in total. At every vertex, BFS checks all neighbors of that vertex, which adds up to O(|E|) over the whole run.</div></details>
   </details></li>
   <li><details class="o"><summary>What the three colours mean during DFS</summary>
     <div class="qq">During DFS, what does it mean that a vertex is white, gray or black?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">White: DFS has not started the vertex yet. Gray: DFS has started the vertex and has not finished it, so the vertex is still on the call stack. Black: DFS has finished the vertex, which means that all edges going out of the vertex have been checked.</div></details>
+    <details class="aa" data-item="graphs | What the three colours mean during DFS"><summary>Answer</summary><div class="ans">White: DFS has not started the vertex yet. Gray: DFS has started the vertex and has not finished it, so the vertex is still on the call stack. Black: DFS has finished the vertex, which means that all edges going out of the vertex have been checked.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of DFS, which you may state without proof in Part I</summary>
     <div class="qq">What is the running time of DFS on a graph that is stored as an adjacency list? Why is DFS called on each vertex only once?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">O(|V| + |E|). DFS is called only on a white vertex and colours it gray immediately, so it is called once for each vertex: O(|V|). Checking the colours of the neighbors of every vertex adds up to O(|E|).</div></details>
+    <details class="aa" data-item="graphs | The running time of DFS, which you may state without proof in Part I"><summary>Answer</summary><div class="ans">O(|V| + |E|). DFS is called only on a white vertex and colours it gray immediately, so it is called once for each vertex: O(|V|). Checking the colours of the neighbors of every vertex adds up to O(|E|).</div></details>
   </details></li>
   <li><details class="o"><summary>What a topological order is, and which graphs have one</summary>
     <div class="qq">A directed graph has the edges A → B, B → C, C → A. Does it have a topological order? What must be true of a graph for a topological order to exist?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A topological order puts the vertices in a row so that every edge goes from an earlier vertex to a later vertex. This graph has no topological order, because it has a directed cycle: A would have to come before B, B before C, and C before A. A topological order exists only when the directed graph has no directed cycle (the graph is a DAG). A DAG can have more than one topological order.</div></details>
+    <details class="aa" data-item="graphs | What a topological order is, and which graphs have one"><summary>Answer</summary><div class="ans">A topological order puts the vertices in a row so that every edge goes from an earlier vertex to a later vertex. This graph has no topological order, because it has a directed cycle: A would have to come before B, B before C, and C before A. A topological order exists only when the directed graph has no directed cycle (the graph is a DAG). A DAG can have more than one topological order.</div></details>
   </details></li>
   <li><details class="o"><summary>What est[v] is, and how it is related to d[v], the true shortest distance from s to v</summary>
     <div class="qq">During Dijkstra's algorithm or the Bellman-Ford algorithm, what is est[v]? How is est[v] related to d[v]?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">est[v] is the length of the best path from s to v that the algorithm has found so far. At the start, est[s] = 0 and est[v] = ∞ for every other vertex. est[v] is never smaller than d[v]. Relax operations lower est[v] step by step, and when the algorithm ends, est[v] = d[v].</div></details>
+    <details class="aa" data-item="graphs | What est[v] is, and how it is related to d[v], the true shortest distance from s to v"><summary>Answer</summary><div class="ans">est[v] is the length of the best path from s to v that the algorithm has found so far. At the start, est[s] = 0 and est[v] = ∞ for every other vertex. est[v] is never smaller than d[v]. Relax operations lower est[v] step by step, and when the algorithm ends, est[v] = d[v].</div></details>
   </details></li>
   <li><details class="o"><summary>What pred[v] stores</summary>
     <div class="qq">What does pred[v] store, and how is it used when the algorithm ends?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">pred[v] is the vertex just before v on the best path from s to v that was found so far. It changes every time a relax operation lowers est[v]. When the algorithm ends, following pred from v back to s gives a shortest path, read backwards.</div></details>
+    <details class="aa" data-item="graphs | What pred[v] stores"><summary>Answer</summary><div class="ans">pred[v] is the vertex just before v on the best path from s to v that was found so far. It changes every time a relax operation lowers est[v]. When the algorithm ends, following pred from v back to s gives a shortest path, read backwards.</div></details>
   </details></li>
   <li><details class="o"><summary>What one step of Dijkstra's algorithm does</summary>
     <div class="qq">In the middle of a run of Dijkstra's algorithm, vertex a is in the Done list. The priority queue holds b with est 4, c with est 2 and e with est ∞. What does the algorithm do next?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">It calls extract-min on the priority queue, which removes the vertex with the smallest est. That vertex is c. The algorithm adds c to the Done list, which means that est[c] is final (est[c] = d[c]). Then it relaxes every edge that goes out of c.</div></details>
+    <details class="aa" data-item="graphs | What one step of Dijkstra&#x27;s algorithm does"><summary>Answer</summary><div class="ans">It calls extract-min on the priority queue, which removes the vertex with the smallest est. That vertex is c. The algorithm adds c to the Done list, which means that est[c] is final (est[c] = d[c]). Then it relaxes every edge that goes out of c.</div></details>
   </details></li>
   <li><details class="o"><summary>How the Bellman-Ford algorithm works</summary>
     <div class="qq">Describe the Bellman-Ford algorithm in two sentences.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The algorithm sets est[s] = 0 and every other est to ∞, and then it runs |V| rounds. In every round it relaxes every edge of the graph once.</div></details>
+    <details class="aa" data-item="graphs | How the Bellman-Ford algorithm works"><summary>Answer</summary><div class="ans">The algorithm sets est[s] = 0 and every other est to ∞, and then it runs |V| rounds. In every round it relaxes every edge of the graph once.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>The largest number of edges that a simple graph with |V| vertices can have</summary>
     <div class="qq">What is the largest number of edges in a simple undirected graph with 5 vertices? In a simple directed graph with 5 vertices?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Undirected: |V|(|V| − 1)/2 = 5 · 4 / 2 = 10. Directed: twice as many, |V|(|V| − 1) = 20. Both are O(|V|²).</div></details>
+    <details class="aa" data-item="graphs | The largest number of edges that a simple graph with |V| vertices can have"><summary>Answer</summary><div class="ans">Undirected: |V|(|V| − 1)/2 = 5 · 4 / 2 = 10. Directed: twice as many, |V|(|V| − 1) = 20. Both are O(|V|²).</div></details>
   </details></li>
   <li><details class="o"><summary>The start time and the finish time of every vertex</summary>
     <div class="qq">A directed graph has the vertices A, B, C, D and the edges A → B, A → C, B → C, D → C. Run DFS. The clock starts at 0 and goes up by 1 every time a vertex starts and every time a vertex finishes. Vertices are tried in alphabetical order, both in the outer loop and along the edges of each vertex. Give the start time and the finish time of every vertex.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A: start 1, finish 6. B: start 2, finish 5. C: start 3, finish 4. D: start 7, finish 8.<br>DFS starts A (time 1), goes to B (time 2) and then to C (time 3). C has no outgoing edges, so C finishes (time 4). Then B finishes (time 5). The edge A → C is skipped because C is black, and A finishes (time 6). The outer loop then starts D (time 7). The edge D → C is skipped, and D finishes (time 8).</div></details>
+    <details class="aa" data-item="graphs | The start time and the finish time of every vertex"><summary>Answer</summary><div class="ans">A: start 1, finish 6. B: start 2, finish 5. C: start 3, finish 4. D: start 7, finish 8.<br>DFS starts A (time 1), goes to B (time 2) and then to C (time 3). C has no outgoing edges, so C finishes (time 4). Then B finishes (time 5). The edge A → C is skipped because C is black, and A finishes (time 6). The outer loop then starts D (time 7). The edge D → C is skipped, and D finishes (time 8).</div></details>
   </details></li>
   <li><details class="o"><summary>A topological order, from the DFS finish times</summary>
     <div class="qq">DFS on a DAG gave these finish times: A 6, B 5, C 4, D 8. Write a topological order.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Write the vertices from the latest finish time to the earliest finish time: D, A, B, C. This is the same as putting each vertex at the front of a list at the moment when the vertex finishes. Use the finish times, not the start times.</div></details>
+    <details class="aa" data-item="graphs | A topological order, from the DFS finish times"><summary>Answer</summary><div class="ans">Write the vertices from the latest finish time to the earliest finish time: D, A, B, C. This is the same as putting each vertex at the front of a list at the moment when the vertex finishes. Use the finish times, not the start times.</div></details>
   </details></li>
   <li><details class="o"><summary>Whether a given order of the vertices is a topological order</summary>
     <div class="qq">A graph has the edges A → B, A → C, B → C, D → C. Is "A, D, B, C" a topological order? Is "A, C, B, D" a topological order?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">"A, D, B, C" is a topological order, because every edge points from left to right. "A, C, B, D" is not: the edges B → C and D → C point from right to left.</div></details>
+    <details class="aa" data-item="graphs | Whether a given order of the vertices is a topological order"><summary>Answer</summary><div class="ans">"A, D, B, C" is a topological order, because every edge points from left to right. "A, C, B, D" is not: the edges B → C and D → C point from right to left.</div></details>
   </details></li>
   <li><details class="o"><summary>The result of one relax operation</summary>
     <div class="qq">est[u] = 5 and est[v] = 9, and the edge (u, v) has weight 2. What does relax(u, v) do? What does it do if the weight is 6 instead?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">relax(u, v) asks: does going through u give a shorter way to v? With weight 2: est[u] + 2 = 7, which is lower than 9, so est[v] becomes 7 and pred[v] becomes u. With weight 6: est[u] + 6 = 11, which is not lower than 9, so nothing changes.</div></details>
+    <details class="aa" data-item="graphs | The result of one relax operation"><summary>Answer</summary><div class="ans">relax(u, v) asks: does going through u give a shorter way to v? With weight 2: est[u] + 2 = 7, which is lower than 9, so est[v] becomes 7 and pred[v] becomes u. With weight 6: est[u] + 6 = 11, which is not lower than 9, so nothing changes.</div></details>
   </details></li>
   <li><details class="o"><summary>The number of relax operations, and the running time</summary>
     <div class="qq">A graph has 6 vertices and 7 edges. How many relax operations does the Bellman-Ford algorithm do? What is its running time in general?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">6 rounds × 7 edges = 42 relax operations. In general the algorithm does |V| × |E| relax operations, so it runs in O(|V| · |E|), also written O(nm).</div></details>
+    <details class="aa" data-item="graphs | The number of relax operations, and the running time"><summary>Answer</summary><div class="ans">6 rounds × 7 edges = 42 relax operations. In general the algorithm does |V| × |E| relax operations, so it runs in O(|V| · |E|), also written O(nm).</div></details>
   </details></li>
   <li><details class="o"><summary>The est and pred values after each round</summary>
     <div class="qq">A directed graph has the edges (a, b) with weight 1, (b, c) with weight 1 and (a, c) with weight 5. The source is a. Every round relaxes the edges in this order: (b, c), (a, c), (a, b). Give est after round 1 and after round 2.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Round 1: relax(b, c) changes nothing, because est[b] is still ∞. relax(a, c) sets est[c] = 5 and pred[c] = a. relax(a, b) sets est[b] = 1 and pred[b] = a. After round 1: est[a] = 0, est[b] = 1, est[c] = 5.<br>Round 2: relax(b, c) finds est[b] + 1 = 2, which is lower than 5, so est[c] = 2 and pred[c] = b. The other two relax operations change nothing. After round 2: est[a] = 0, est[b] = 1, est[c] = 2. This is why one round is not enough.</div></details>
+    <details class="aa" data-item="graphs | The est and pred values after each round"><summary>Answer</summary><div class="ans">Round 1: relax(b, c) changes nothing, because est[b] is still ∞. relax(a, c) sets est[c] = 5 and pred[c] = a. relax(a, b) sets est[b] = 1 and pred[b] = a. After round 1: est[a] = 0, est[b] = 1, est[c] = 5.<br>Round 2: relax(b, c) finds est[b] + 1 = 2, which is lower than 5, so est[c] = 2 and pred[c] = b. The other two relax operations change nothing. After round 2: est[a] = 0, est[b] = 1, est[c] = 2. This is why one round is not enough.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>Which representation fits a sparse graph and which fits a dense graph</summary>
     <div class="qq">In a graph, almost every pair of vertices is joined by an edge. Does an adjacency list still save memory compared with an adjacency matrix?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">No. In a dense graph, |E| is close to |V|², so the adjacency list also needs about |V|² entries. The matrix is then a good choice, because it also checks an edge in O(1). The adjacency list saves memory when |E| is much smaller than |V|².</div></details>
+    <details class="aa" data-item="graphs | Which representation fits a sparse graph and which fits a dense graph"><summary>Answer</summary><div class="ans">No. In a dense graph, |E| is close to |V|², so the adjacency list also needs about |V|² entries. The matrix is then a good choice, because it also checks an edge in O(1). The adjacency list saves memory when |E| is much smaller than |V|².</div></details>
   </details></li>
   <li><details class="o"><summary>Why BFS does not find the cheapest path in a weighted graph</summary>
     <div class="qq">An undirected graph has the edge s–t with weight 10, the edge s–a with weight 1 and the edge a–t with weight 1. Which path from s to t does BFS return, and which path is the cheapest?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">BFS returns s → t, because that path has the fewest edges (1 edge). Its cost is 10. The cheapest path is s → a → t, with cost 2. BFS counts edges and ignores weights, so use BFS for shortest paths only when the graph is unweighted.</div></details>
+    <details class="aa" data-item="graphs | Why BFS does not find the cheapest path in a weighted graph"><summary>Answer</summary><div class="ans">BFS returns s → t, because that path has the fewest edges (1 edge). Its cost is 10. The cheapest path is s → a → t, with cost 2. BFS counts edges and ignores weights, so use BFS for shortest paths only when the graph is unweighted.</div></details>
   </details></li>
   <li><details class="o"><summary>How BFS and DFS differ</summary>
     <div class="qq">BFS and DFS both visit every vertex that can be reached from the start vertex. Give two differences between them.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">BFS uses a queue and visits the vertices level by level, so it finds paths with the fewest edges. DFS uses recursion (the call stack) or its own stack, and it follows one path as deep as possible before it goes back. DFS does not find shortest paths, but its finish times give a topological order.</div></details>
+    <details class="aa" data-item="graphs | How BFS and DFS differ"><summary>Answer</summary><div class="ans">BFS uses a queue and visits the vertices level by level, so it finds paths with the fewest edges. DFS uses recursion (the call stack) or its own stack, and it follows one path as deep as possible before it goes back. DFS does not find shortest paths, but its finish times give a topological order.</div></details>
   </details></li>
   <li><details class="o"><summary>Which kinds of problems a topological order solves</summary>
     <div class="qq">Give two situations in which you need a topological order.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Any situation in which some steps must come before other steps. Two examples: getting dressed (socks before shoes, shirt before jacket), and recalculating a spreadsheet (a cell is computed after the cells that its formula uses). In both examples a step is a vertex, and "u must come before v" is an edge u → v.</div></details>
+    <details class="aa" data-item="graphs | Which kinds of problems a topological order solves"><summary>Answer</summary><div class="ans">Any situation in which some steps must come before other steps. Two examples: getting dressed (socks before shoes, shirt before jacket), and recalculating a spreadsheet (a cell is computed after the cells that its formula uses). In both examples a step is a vertex, and "u must come before v" is an edge u → v.</div></details>
   </details></li>
   <li><details class="o"><summary>Which of the three algorithms fits which graph</summary>
     <div class="qq">Which algorithm do you use on (a) an unweighted graph, (b) a weighted graph in which no weight is negative, (c) a weighted graph in which some weights are negative? Why not use the Bellman-Ford algorithm every time?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(a) BFS. (b) Dijkstra's algorithm. (c) The Bellman-Ford algorithm. Dijkstra's algorithm can give wrong answers when an edge has a negative weight, because it never changes the est of a vertex that is in the Done list. The Bellman-Ford algorithm works in all three cases, but it does much more work, because it relaxes every edge in each of its |V| rounds, so it is used only when it is needed.</div></details>
+    <details class="aa" data-item="graphs | Which of the three algorithms fits which graph"><summary>Answer</summary><div class="ans">(a) BFS. (b) Dijkstra's algorithm. (c) The Bellman-Ford algorithm. Dijkstra's algorithm can give wrong answers when an edge has a negative weight, because it never changes the est of a vertex that is in the Done list. The Bellman-Ford algorithm works in all three cases, but it does much more work, because it relaxes every edge in each of its |V| rounds, so it is used only when it is needed.</div></details>
   </details></li>
 </ul>
 </div>
@@ -520,23 +543,23 @@
 <ul>
   <li><details class="o"><summary>The steps of a systematic approach, in order</summary>
     <div class="qq">Put these five steps in a sensible order. (a) Analyze the simple solution to find the part that makes it slow. (b) Work through small examples by hand. (c) Write an improved solution. (d) Check that the improved solution is still correct, and analyze its running time. (e) Write a simple, straightforward solution.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(b), (e), (a), (c), (d). The small examples make clear what the output must be. The simple solution gives you something correct to start from, and analyzing it shows where the time goes. After every change, check correctness and efficiency again.</div></details>
+    <details class="aa" data-item="ps | The steps of a systematic approach, in order"><summary>Answer</summary><div class="ans">(b), (e), (a), (c), (d). The small examples make clear what the output must be. The simple solution gives you something correct to start from, and analyzing it shows where the time goes. After every change, check correctness and efficiency again.</div></details>
   </details></li>
   <li><details class="o"><summary>The two parts that every recursive function needs</summary>
     <div class="qq">Which two parts does every recursive function need? What happens when the first part is missing?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A base case: an input that is small enough to answer directly, without a recursive call. A recursive case: the function calls itself on a smaller input and uses the result. Without a base case, or when the input does not get smaller, the calls never stop and the program runs out of space on the call stack.</div></details>
+    <details class="aa" data-item="ps | The two parts that every recursive function needs"><summary>Answer</summary><div class="ans">A base case: an input that is small enough to answer directly, without a recursive call. A recursive case: the function calls itself on a smaller input and uses the result. Without a base case, or when the input does not get smaller, the calls never stop and the program runs out of space on the call stack.</div></details>
   </details></li>
   <li><details class="o"><summary>Applications of a stack</summary>
     <div class="qq">Name four uses of a stack.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Any four of these: undo and redo, the back button of a browser, keeping track of function calls, evaluating expressions, backtracking algorithms such as N-Queens, and checking nested parentheses.</div></details>
+    <details class="aa" data-item="ps | Applications of a stack"><summary>Answer</summary><div class="ans">Any four of these: undo and redo, the back button of a browser, keeping track of function calls, evaluating expressions, backtracking algorithms such as N-Queens, and checking nested parentheses.</div></details>
   </details></li>
   <li><details class="o"><summary>The difference between an enumeration algorithm and a search algorithm</summary>
     <div class="qq">What is the difference between an enumeration algorithm and a search algorithm? Give one example of each from this course.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">An enumeration algorithm systematically generates all valid solutions, for example all subsets or all permutations of a set (Test 2). A search algorithm systematically looks for a solution, for example solving a maze or placing the queens in N-Queens (HW2).</div></details>
+    <details class="aa" data-item="ps | The difference between an enumeration algorithm and a search algorithm"><summary>Answer</summary><div class="ans">An enumeration algorithm systematically generates all valid solutions, for example all subsets or all permutations of a set (Test 2). A search algorithm systematically looks for a solution, for example solving a maze or placing the queens in N-Queens (HW2).</div></details>
   </details></li>
   <li><details class="o"><summary>Which traversal results from the container that holds the waiting states</summary>
     <div class="qq">The generic search algorithm keeps the states that are waiting in a container called the frontier. Which traversal do you get when the frontier is a stack? Which do you get when it is a queue?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A stack gives depth-first search (DFS). A queue gives breadth-first search (BFS).</div></details>
+    <details class="aa" data-item="ps | Which traversal results from the container that holds the waiting states"><summary>Answer</summary><div class="ans">A stack gives depth-first search (DFS). A queue gives breadth-first search (BFS).</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
@@ -546,34 +569,34 @@
     if n == 0:
         return 0
     return n + f(n - 1)</pre>What does f(3) return? How many calls of f are on the call stack at the deepest point?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">f(3) returns 3 + 2 + 1 + 0 = 6. At the deepest point, 4 calls are on the call stack: f(3), f(2), f(1) and f(0).</div></details>
+    <details class="aa" data-item="ps | The value that a recursive function returns, and how deep the call stack gets"><summary>Answer</summary><div class="ans">f(3) returns 3 + 2 + 1 + 0 = 6. At the deepest point, 4 calls are on the call stack: f(3), f(2), f(1) and f(0).</div></details>
   </details></li>
   <li><details class="o"><summary>The values that a sequence of push and pop operations returns</summary>
     <div class="qq">Push 1, push 2, push 3, pop, push 4, pop, pop. Which values are popped, in order?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">3, 4, 2. A pop always removes the value that was pushed most recently and is still on the stack.</div></details>
+    <details class="aa" data-item="ps | The values that a sequence of push and pop operations returns"><summary>Answer</summary><div class="ans">3, 4, 2. A pop always removes the value that was pushed most recently and is still on the stack.</div></details>
   </details></li>
   <li><details class="o"><summary>How a stack checks nested parentheses</summary>
     <div class="qq">Use a stack to check the string { ( ) ]. Where does the check fail?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Push {. Push (. The symbol ) matches the top of the stack, which is (, so pop. The symbol ] does not match the top of the stack, which is {, so the string is not balanced. Two more ways to fail: a closing symbol arrives when the stack is empty, or the stack is not empty when the string ends.</div></details>
+    <details class="aa" data-item="ps | How a stack checks nested parentheses"><summary>Answer</summary><div class="ans">Push {. Push (. The symbol ) matches the top of the stack, which is (, so pop. The symbol ] does not match the top of the stack, which is {, so the string is not balanced. Two more ways to fail: a closing symbol arrives when the stack is empty, or the stack is not empty when the string ends.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>Which inputs to test a solution on</summary>
     <div class="qq">You wrote a function that reverses a singly linked list. Name four inputs that you would test it on.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">An empty list, a list with one node, a list with two nodes, and a longer list. Empty and very small inputs are the cases in which pointer code most often fails. Passing a few given test cases does not prove that a solution is correct.</div></details>
+    <details class="aa" data-item="ps | Which inputs to test a solution on"><summary>Answer</summary><div class="ans">An empty list, a list with one node, a list with two nodes, and a longer list. Empty and very small inputs are the cases in which pointer code most often fails. Passing a few given test cases does not prove that a solution is correct.</div></details>
   </details></li>
   <li><details class="o"><summary>How to describe a solution recursively</summary>
     <div class="qq">Describe recursively how to count the nodes of a linked list.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">An empty list has 0 nodes (base case). Otherwise the number of nodes is 1 plus the number of nodes in the list that starts at the next node (recursive case). Trust that the recursive call returns the right answer for the shorter list.</div></details>
+    <details class="aa" data-item="ps | How to describe a solution recursively"><summary>Answer</summary><div class="ans">An empty list has 0 nodes (base case). Otherwise the number of nodes is 1 plus the number of nodes in the list that starts at the next node (recursive case). Trust that the recursive call returns the right answer for the shorter list.</div></details>
   </details></li>
   <li><details class="o"><summary>How to formulate a problem as enumeration: the states and the decisions</summary>
     <div class="qq">You want to generate all subsets of {a, b, c} systematically. What is a state, and what is a decision? How many subsets are there?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A state is a partial solution: the elements chosen so far, together with the elements that are already decided. A decision is whether the next element is in or out. There are 3 decisions with 2 options each, so there are 2 × 2 × 2 = 8 subsets.</div></details>
+    <details class="aa" data-item="ps | How to formulate a problem as enumeration: the states and the decisions"><summary>Answer</summary><div class="ans">A state is a partial solution: the elements chosen so far, together with the elements that are already decided. A decision is whether the next element is in or out. There are 3 decisions with 2 options each, so there are 2 × 2 × 2 = 8 subsets.</div></details>
   </details></li>
   <li><details class="o"><summary>Why an efficient solution needs both a suitable data structure and a suitable algorithm</summary>
     <div class="qq">Binary search is fast. Which two properties of the data does it depend on? What does this show about data structures and algorithms?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Binary search needs the data to be sorted, and it needs to reach the middle element in O(1), which a sorted array provides. The same algorithm on a linked list is not fast, because reaching the middle takes O(n). An efficient solution needs a data structure and an algorithm that fit each other.</div></details>
+    <details class="aa" data-item="ps | Why an efficient solution needs both a suitable data structure and a suitable algorithm"><summary>Answer</summary><div class="ans">Binary search needs the data to be sorted, and it needs to reach the middle element in O(1), which a sorted array provides. The same algorithm on a linked list is not fast, because reaching the middle takes O(n). An efficient solution needs a data structure and an algorithm that fit each other.</div></details>
   </details></li>
 </ul>
 </div>
@@ -595,49 +618,49 @@
 <ul>
   <li><details class="o"><summary>The difference between an ADT and a data structure</summary>
     <div class="qq">Is "stack" an ADT or a data structure? What is the difference between the two?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A stack is an ADT. An ADT says which operations exist and what they do (push, pop and top, in last-in, first-out order), and it does not say how the data is stored. A data structure is a concrete way of storing the data in memory, such as an array or a linked list. A stack can be implemented with either one.</div></details>
+    <details class="aa" data-item="ds | The difference between an ADT and a data structure"><summary>Answer</summary><div class="ans">A stack is an ADT. An ADT says which operations exist and what they do (push, pop and top, in last-in, first-out order), and it does not say how the data is stored. A data structure is a concrete way of storing the data in memory, such as an array or a linked list. A stack can be implemented with either one.</div></details>
   </details></li>
   <li><details class="o"><summary>The cost of reading and inserting in an array and in a linked list</summary>
     <div class="qq">Compare an array with a singly linked list that has a head pointer. How long does it take to read the element at position i? How long does it take to insert at the front?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Array: reading position i takes O(1), and inserting at the front takes O(n), because every element has to be shifted. Linked list: reading position i takes O(n) in the worst case, because you have to walk from the head, and inserting at the front takes O(1).</div></details>
+    <details class="aa" data-item="ds | The cost of reading and inserting in an array and in a linked list"><summary>Answer</summary><div class="ans">Array: reading position i takes O(1), and inserting at the front takes O(n), because every element has to be shifted. Linked list: reading position i takes O(n) in the worst case, because you have to walk from the head, and inserting at the front takes O(1).</div></details>
   </details></li>
   <li><details class="o"><summary>The types of linked lists</summary>
     <div class="qq">What does a node of a doubly linked list store that a node of a singly linked list does not? What is a circular linked list?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A node of a doubly linked list also stores a pointer to the previous node, so you can move backward. In a circular linked list, the last node points back to the first node instead of to null.</div></details>
+    <details class="aa" data-item="ds | The types of linked lists"><summary>Answer</summary><div class="ans">A node of a doubly linked list also stores a pointer to the previous node, so you can move backward. In a circular linked list, the last node points back to the first node instead of to null.</div></details>
   </details></li>
   <li><details class="o"><summary>The order in which a stack and a queue give their elements back</summary>
     <div class="qq">Enqueue 1, enqueue 2, enqueue 3, dequeue. Which value leaves the queue? Which graph traversal uses a queue, and which uses a stack?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">1 leaves the queue, because a queue is first in, first out (FIFO). BFS uses a queue. DFS uses a stack, which is usually the call stack of the recursion.</div></details>
+    <details class="aa" data-item="ds | The order in which a stack and a queue give their elements back"><summary>Answer</summary><div class="ans">1 leaves the queue, because a queue is first in, first out (FIFO). BFS uses a queue. DFS uses a stack, which is usually the call stack of the recursion.</div></details>
   </details></li>
   <li><details class="o"><summary>What a hash function, a bucket and a collision are</summary>
     <div class="qq">In a hash table with chaining, what is a hash function, what is a bucket and what is a collision?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A hash function computes, from a key, the index of a bucket. A bucket is one slot of the table's array, and it holds a linked list (a chain) of the keys that hash to it. A collision happens when two different keys hash to the same bucket. Chaining handles a collision by keeping both keys in the list of that bucket.</div></details>
+    <details class="aa" data-item="ds | What a hash function, a bucket and a collision are"><summary>Answer</summary><div class="ans">A hash function computes, from a key, the index of a bucket. A bucket is one slot of the table's array, and it holds a linked list (a chain) of the keys that hash to it. A collision happens when two different keys hash to the same bucket. Chaining handles a collision by keeping both keys in the list of that bucket.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>Which pointers change when a node is deleted</summary>
     <div class="qq">In a singly linked list, p points to a node. How do you delete the node that comes after p? Why is deleting the last node of the list slow?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Set p.next = p.next.next. To delete a node you need the node before it. To delete the last node, you first have to walk from the head to the node before the last one, which takes O(n).</div></details>
+    <details class="aa" data-item="ds | Which pointers change when a node is deleted"><summary>Answer</summary><div class="ans">Set p.next = p.next.next. To delete a node you need the node before it. To delete the last node, you first have to walk from the head to the node before the last one, which takes O(n).</div></details>
   </details></li>
   <li><details class="o"><summary>The contents of the buckets after some insertions</summary>
     <div class="qq">A hash table has 5 buckets, uses chaining, and uses the hash function h(k) = k mod 5. Insert 12, 7, 22 and 5. Which keys are in which bucket? How many keys does a search for 22 compare in the worst case?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">12, 7 and 22 all hash to bucket 2, and 5 hashes to bucket 0. Buckets 1, 3 and 4 are empty. A search for 22 computes h(22) = 2 and walks the chain of bucket 2, so it compares at most 3 keys.</div></details>
+    <details class="aa" data-item="ds | The contents of the buckets after some insertions"><summary>Answer</summary><div class="ans">12, 7 and 22 all hash to bucket 2, and 5 hashes to bucket 0. Buckets 1, 3 and 4 are empty. A search for 22 computes h(22) = 2 and walks the chain of bucket 2, so it compares at most 3 keys.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>When to choose a linked list and when to choose an array</summary>
     <div class="qq">Give one reason to choose a linked list over an array, and one reason to choose an array over a linked list.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A linked list grows one node at a time, so it does not need one big continuous chunk of memory, and it inserts and deletes without shifting. An array reaches any position in O(1), which binary search needs, and it stores no pointer with each element.</div></details>
+    <details class="aa" data-item="ds | When to choose a linked list and when to choose an array"><summary>Answer</summary><div class="ans">A linked list grows one node at a time, so it does not need one big continuous chunk of memory, and it inserts and deletes without shifting. An array reaches any position in O(1), which binary search needs, and it stores no pointer with each element.</div></details>
   </details></li>
   <li><details class="o"><summary>Why a hash table is fast in practice although its worst case is slow</summary>
     <div class="qq">What is the worst-case time of a search in a hash table with chaining that holds n keys? When does the worst case happen, and why are hash tables still fast in practice?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">O(n). The worst case happens when all keys hash to the same bucket, so the table is one long list. In practice a good hash function spreads the keys evenly over the buckets, the chains stay short, and a search, an insertion or a deletion takes about constant time.</div></details>
+    <details class="aa" data-item="ds | Why a hash table is fast in practice although its worst case is slow"><summary>Answer</summary><div class="ans">O(n). The worst case happens when all keys hash to the same bucket, so the table is one long list. In practice a good hash function spreads the keys evenly over the buckets, the chains stay short, and a search, an insertion or a deletion takes about constant time.</div></details>
   </details></li>
   <li><details class="o"><summary>What a hash table cannot do quickly</summary>
     <div class="qq">A hash table stores 1,000 numbers. Can it find the smallest number quickly, or list the numbers in sorted order?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">No. The hash function scatters the keys, so the table keeps no order. Finding the smallest number means looking at every key, which takes O(n). When the task needs order, a balanced search tree fits better.</div></details>
+    <details class="aa" data-item="ds | What a hash table cannot do quickly"><summary>Answer</summary><div class="ans">No. The hash function scatters the keys, so the table keeps no order. Finding the smallest number means looking at every key, which takes O(n). When the task needs order, a balanced search tree fits better.</div></details>
   </details></li>
 </ul>
 </div>
@@ -661,65 +684,65 @@
 <ul>
   <li><details class="o"><summary>What running-time analysis is, and why operations are counted instead of timed</summary>
     <div class="qq">Why do we count operations as a function of n instead of timing the program with a stopwatch?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The count does not depend on the hardware, so it lets us compare algorithms, and it predicts what happens for large inputs. The steps are: identify the input size n, count the basic operations for a worst-case input as a function T(n), and simplify T(n) to its class of growth.</div></details>
+    <details class="aa" data-item="eff | What running-time analysis is, and why operations are counted instead of timed"><summary>Answer</summary><div class="ans">The count does not depend on the hardware, so it lets us compare algorithms, and it predicts what happens for large inputs. The steps are: identify the input size n, count the basic operations for a worst-case input as a function T(n), and simplify T(n) to its class of growth.</div></details>
   </details></li>
   <li><details class="o"><summary>What O and Θ say about a function</summary>
     <div class="qq">T(n) = 5n + 3. Is T(n) = O(n²)? Is T(n) = Θ(n²)? Is T(n) = Θ(n)?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">T(n) = O(n²) is true: O gives an upper bound, and an upper bound does not have to be tight. T(n) = Θ(n²) is false: Θ is a tight bound, and T(n) grows more slowly than n². T(n) = Θ(n) is true: T(n) grows at the same rate as n, up to constant factors.</div></details>
+    <details class="aa" data-item="eff | What O and Θ say about a function"><summary>Answer</summary><div class="ans">T(n) = O(n²) is true: O gives an upper bound, and an upper bound does not have to be tight. T(n) = Θ(n²) is false: Θ is a tight bound, and T(n) grows more slowly than n². T(n) = Θ(n) is true: T(n) grows at the same rate as n, up to constant factors.</div></details>
   </details></li>
   <li><details class="o"><summary>The role of the constant factor in an upper bound</summary>
     <div class="qq">30n + 8 is larger than n for every positive n. How can 30n + 8 = O(n) be true?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The definition allows the bound to be multiplied by a constant. 30n + 8 ≤ 31n for every n ≥ 8, so n is an upper bound for the growth of 30n + 8.</div></details>
+    <details class="aa" data-item="eff | The role of the constant factor in an upper bound"><summary>Answer</summary><div class="ans">The definition allows the bound to be multiplied by a constant. 30n + 8 ≤ 31n for every n ≥ 8, so n is an upper bound for the growth of 30n + 8.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>The number of operations in the best case and in the worst case</summary>
     <div class="qq">A loop searches an array of n values for a target, from left to right, and stops when it finds the target. How many comparisons does it make in the best case and in the worst case?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Best case: 1 comparison, when the target is the first value. Worst case: n comparisons, when the target is the last value or is not in the array. The worst case is O(n).</div></details>
+    <details class="aa" data-item="eff | The number of operations in the best case and in the worst case"><summary>Answer</summary><div class="ans">Best case: 1 comparison, when the target is the first value. Worst case: n comparisons, when the target is the last value or is not in the array. The worst case is O(n).</div></details>
   </details></li>
   <li><details class="o"><summary>The order of the classes of growth</summary>
     <div class="qq">Order these from the slowest-growing to the fastest-growing: n², log n, 2ⁿ, n log n, n, 1.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">1, log n, n, n log n, n², 2ⁿ.</div></details>
+    <details class="aa" data-item="eff | The order of the classes of growth"><summary>Answer</summary><div class="ans">1, log n, n, n log n, n², 2ⁿ.</div></details>
   </details></li>
   <li><details class="o"><summary>How the running time changes when n doubles</summary>
     <div class="qq">The input size doubles from 1,000 to 2,000. Roughly how does the running time change for an O(n) algorithm, an O(n²) algorithm and an O(log n) algorithm?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">O(n): the time doubles. O(n²): the time becomes 4 times as large. O(log n): the time grows by one constant step, which is almost no change.</div></details>
+    <details class="aa" data-item="eff | How the running time changes when n doubles"><summary>Answer</summary><div class="ans">O(n): the time doubles. O(n²): the time becomes 4 times as large. O(log n): the time grows by one constant step, which is almost no change.</div></details>
   </details></li>
   <li><details class="o"><summary>The tight bound of a running-time formula</summary>
     <div class="qq">Give the Θ class of each formula. (a) 3n² + 10 n log n + 50. (b) 4n log₂ n + 100n. (c) 2ⁿ + n³.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(a) Θ(n²). (b) Θ(n log n). (c) Θ(2ⁿ). In a sum, keep the term that grows fastest and drop its constant factor.</div></details>
+    <details class="aa" data-item="eff | The tight bound of a running-time formula"><summary>Answer</summary><div class="ans">(a) Θ(n²). (b) Θ(n log n). (c) Θ(2ⁿ). In a sum, keep the term that grows fastest and drop its constant factor.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of two nested loops</summary>
     <div class="qq"><pre>for i in range(n):
     for j in range(i):
         print(i, j)</pre>What is the running time?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The inner loop runs i times, so the total is 0 + 1 + 2 + … + (n − 1) = n(n − 1)/2 steps, which is Θ(n²).</div></details>
+    <details class="aa" data-item="eff | The running time of two nested loops"><summary>Answer</summary><div class="ans">The inner loop runs i times, so the total is 0 + 1 + 2 + … + (n − 1) = n(n − 1)/2 steps, which is Θ(n²).</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of a loop that halves its variable</summary>
     <div class="qq"><pre>i = n
 while i > 1:
     i = i // 2</pre>What is the running time?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Θ(log n). The value of i is halved in every step, and n can be halved only about log₂ n times before it reaches 1.</div></details>
+    <details class="aa" data-item="eff | The running time of a loop that halves its variable"><summary>Answer</summary><div class="ans">Θ(log n). The value of i is halved in every step, and n can be halved only about log₂ n times before it reaches 1.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of steps that follow each other</summary>
     <div class="qq">A program first runs a loop of n steps, and then runs two nested loops of n steps each. What is the running time of the program?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">O(n + n²) = O(n²). For steps that follow each other, the running times are added, and the largest one decides the class.</div></details>
+    <details class="aa" data-item="eff | The running time of steps that follow each other"><summary>Answer</summary><div class="ans">O(n + n²) = O(n²). For steps that follow each other, the running times are added, and the largest one decides the class.</div></details>
   </details></li>
   <li><details class="o"><summary>The running time of an algorithm that calls itself on half of the input</summary>
     <div class="qq">Binary search does a constant amount of work and then calls itself on half of the array. Why is its running time O(log n)? Merge sort does O(n) work for merging on every level of its recursion. Why is its running time O(n log n)?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Binary search: the sizes are n, n/2, n/4, …, 1, which is about log₂ n calls, and each call does O(1) work. Merge sort: halving n until size 1 gives about log₂ n levels, and each level does O(n) work in total.</div></details>
+    <details class="aa" data-item="eff | The running time of an algorithm that calls itself on half of the input"><summary>Answer</summary><div class="ans">Binary search: the sizes are n, n/2, n/4, …, 1, which is about log₂ n calls, and each call does O(1) work. Merge sort: halving n until size 1 gives about log₂ n levels, and each level does O(n) work in total.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>What a Big-O comparison tells you, and what it does not tell you</summary>
     <div class="qq">Algorithm A does 100n operations and algorithm B does n² operations. Which one is faster for n = 10? Which one is faster for n = 10,000? What does this show?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">For n = 10, B is faster: 100 operations against 1,000. For n = 10,000, A is faster: 1,000,000 operations against 100,000,000. Big-O describes how the running time grows for large n. It hides constant factors, so for small inputs an algorithm with a worse Big-O can be the faster one.</div></details>
+    <details class="aa" data-item="eff | What a Big-O comparison tells you, and what it does not tell you"><summary>Answer</summary><div class="ans">For n = 10, B is faster: 100 operations against 1,000. For n = 10,000, A is faster: 1,000,000 operations against 100,000,000. Big-O describes how the running time grows for large n. It hides constant factors, so for small inputs an algorithm with a worse Big-O can be the faster one.</div></details>
   </details></li>
   <li><details class="o"><summary>What one timing measurement can and cannot show</summary>
     <div class="qq">You time two programs on one input, and program X is faster. Can you conclude that X has the better Big-O?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">No. One measurement depends on that input, on its size, on the machine and on the constant factors. Big-O is about growth as n increases. To see the growth, measure at several input sizes: for example, when doubling n makes the time 4 times as large, the growth looks like n².</div></details>
+    <details class="aa" data-item="eff | What one timing measurement can and cannot show"><summary>Answer</summary><div class="ans">No. One measurement depends on that input, on its size, on the machine and on the constant factors. Big-O is about growth as n increases. To see the growth, measure at several input sizes: for example, when doubling n makes the time 4 times as large, the growth looks like n².</div></details>
   </details></li>
 </ul>
 </div>
@@ -742,30 +765,30 @@ while i > 1:
 <ul>
   <li><details class="o"><summary>The worst-case cost of a search in each data structure of the course</summary>
     <div class="qq">Give the worst-case time of searching for a value in each of these: an unsorted array, a sorted array, a linked list, a plain BST, an AVL tree, and a hash table with chaining.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Unsorted array: O(n). Sorted array: O(log n), with binary search. Linked list: O(n), even when it is sorted. Plain BST: O(n), when the tree is a chain. AVL tree: O(log n). Hash table with chaining: O(n) in the worst case, and about constant time in practice.</div></details>
+    <details class="aa" data-item="choose | The worst-case cost of a search in each data structure of the course"><summary>Answer</summary><div class="ans">Unsorted array: O(n). Sorted array: O(log n), with binary search. Linked list: O(n), even when it is sorted. Plain BST: O(n), when the tree is a chain. AVL tree: O(log n). Hash table with chaining: O(n) in the worst case, and about constant time in practice.</div></details>
   </details></li>
   <li><details class="o"><summary>What it means to augment a data structure</summary>
     <div class="qq">What does it mean to augment a data structure? Which extra information turns a BST into an AVL tree, and what must stay true when the tree changes?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">To augment a data structure is to store additional information in it so that it can do new things efficiently. An AVL tree stores the height of each node (or a balance factor), which lets the tree notice an imbalance and repair it with rotations. The extra information must be kept up to date in every operation that changes the tree, without making that operation slower than O(log n).</div></details>
+    <details class="aa" data-item="choose | What it means to augment a data structure"><summary>Answer</summary><div class="ans">To augment a data structure is to store additional information in it so that it can do new things efficiently. An AVL tree stores the height of each node (or a balance factor), which lets the tree notice an imbalance and repair it with rotations. The extra information must be kept up to date in every operation that changes the tree, without making that operation slower than O(log n).</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>Which data structure fits a described need</summary>
     <div class="qq">Which data structure fits each need? (a) Look up a record by its key, with no need for order. (b) Keep words in order while new words arrive, and report all words in a range. (c) Remove the item with the smallest value, again and again. (d) Undo the most recent action. (e) Handle requests in the order in which they arrived.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(a) A hash table. (b) An AVL tree. (c) A min-heap, used as a priority queue. (d) A stack. (e) A queue.</div></details>
+    <details class="aa" data-item="choose | Which data structure fits a described need"><summary>Answer</summary><div class="ans">(a) A hash table. (b) An AVL tree. (c) A min-heap, used as a priority queue. (d) A stack. (e) A queue.</div></details>
   </details></li>
   <li><details class="o"><summary>Why a sorted array is not always the best choice</summary>
     <div class="qq">A sorted array gives O(log n) search. Why is it a poor choice when values are inserted and deleted often?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Inserting or deleting in a sorted array shifts up to n elements, which takes O(n), and a full array has to be replaced by a larger one. A balanced search tree is a linked structure that also supports a search that halves the data, and it inserts in O(log n) without shifting.</div></details>
+    <details class="aa" data-item="choose | Why a sorted array is not always the best choice"><summary>Answer</summary><div class="ans">Inserting or deleting in a sorted array shifts up to n elements, which takes O(n), and a full array has to be replaced by a larger one. A balanced search tree is a linked structure that also supports a search that halves the data, and it inserts in O(log n) without shifting.</div></details>
   </details></li>
   <li><details class="o"><summary>How using more memory can buy speed</summary>
     <div class="qq">Give two examples from this course in which using more memory makes an operation faster.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Two of these: an adjacency matrix uses Θ(|V|²) memory and checks an edge in O(1). An AVL node stores its height, which lets the tree stay balanced, so a search takes O(log n). A hash table keeps an array of buckets, some of them empty, to make lookups fast. Merge sort uses a second array to merge in O(n).</div></details>
+    <details class="aa" data-item="choose | How using more memory can buy speed"><summary>Answer</summary><div class="ans">Two of these: an adjacency matrix uses Θ(|V|²) memory and checks an edge in O(1). An AVL node stores its height, which lets the tree stay balanced, so a search takes O(log n). A hash table keeps an array of buckets, some of them empty, to make lookups fast. Merge sort uses a second array to merge in O(n).</div></details>
   </details></li>
   <li><details class="o"><summary>What an AVL tree does quickly that a hash table does not, and the other way around</summary>
     <div class="qq">An AVL tree and a hash table can both store a set of keys. What can the AVL tree do quickly that the hash table cannot? What does the hash table do faster?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The AVL tree keeps the keys in order, so it can find the smallest or largest key, list the keys in sorted order, and answer a range search quickly, and every search takes O(log n) in the worst case. The hash table finds one exact key in about constant time in practice, but it keeps no order.</div></details>
+    <details class="aa" data-item="choose | What an AVL tree does quickly that a hash table does not, and the other way around"><summary>Answer</summary><div class="ans">The AVL tree keeps the keys in order, so it can find the smallest or largest key, list the keys in sorted order, and answer a range search quickly, and every search takes O(log n) in the worst case. The hash table finds one exact key in about constant time in practice, but it keeps no order.</div></details>
   </details></li>
 </ul>
 </div>
@@ -788,53 +811,53 @@ while i > 1:
 <ul>
   <li><details class="o"><summary>The best case and the worst case of the two algorithms</summary>
     <div class="qq">For which input is insertion sort fastest, and how fast is it then? Does selection sort have a faster best case?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Insertion sort is fastest on an array that is already sorted: every element is compared once and nothing is swapped, so it takes O(n). Its worst case is an array in reverse order, which takes O(n²). Selection sort always scans the whole unsorted part to find the smallest value, so it makes (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 comparisons on every input: Θ(n²).</div></details>
+    <details class="aa" data-item="sort | The best case and the worst case of the two algorithms"><summary>Answer</summary><div class="ans">Insertion sort is fastest on an array that is already sorted: every element is compared once and nothing is swapped, so it takes O(n). Its worst case is an array in reverse order, which takes O(n²). Selection sort always scans the whole unsorted part to find the smallest value, so it makes (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 comparisons on every input: Θ(n²).</div></details>
   </details></li>
   <li><details class="o"><summary>How merge sort works, its running time and its extra memory</summary>
     <div class="qq">Describe merge sort in three steps. What is its running time, and how much extra memory does it need?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Split the array into two halves. Sort each half recursively. Merge the two sorted halves into one sorted array. The running time is O(n log n) for every input. Merging copies the values into a second array, so merge sort needs O(n) extra memory.</div></details>
+    <details class="aa" data-item="sort | How merge sort works, its running time and its extra memory"><summary>Answer</summary><div class="ans">Split the array into two halves. Sort each half recursively. Merge the two sorted halves into one sorted array. The running time is O(n log n) for every input. Merging copies the values into a second array, so merge sort needs O(n) extra memory.</div></details>
   </details></li>
   <li><details class="o"><summary>What the partition step does</summary>
     <div class="qq">What does the partition step of quicksort do? What is true about the pivot afterwards?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The partition step chooses a pivot and moves every smaller element to the left of the pivot and every larger element to the right. Afterwards the pivot is in its final sorted position, and it never moves again. Quicksort then sorts the left part and the right part recursively.</div></details>
+    <details class="aa" data-item="sort | What the partition step does"><summary>Answer</summary><div class="ans">The partition step chooses a pivot and moves every smaller element to the left of the pivot and every larger element to the right. Afterwards the pivot is in its final sorted position, and it never moves again. Quicksort then sorts the left part and the right part recursively.</div></details>
   </details></li>
   <li><details class="o"><summary>What binary search needs, and how many comparisons it makes</summary>
     <div class="qq">Which two things does binary search need? About how many comparisons does it make, at most, in a sorted array of 1,000,000 values?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The data must be sorted, and the middle element must be reachable in O(1), which an array provides. Binary search halves the remaining part with every comparison, so it needs about log₂ 1,000,000 ≈ 20 comparisons.</div></details>
+    <details class="aa" data-item="sort | What binary search needs, and how many comparisons it makes"><summary>Answer</summary><div class="ans">The data must be sorted, and the middle element must be reachable in O(1), which an array provides. Binary search halves the remaining part with every comparison, so it needs about log₂ 1,000,000 ≈ 20 comparisons.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>The array after each pass of selection sort</summary>
     <div class="qq">Run selection sort on [5, 2, 4, 1, 3]. What is the array after the first pass and after the second pass?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">First pass: the smallest value is 1, and it is swapped with the 5 at the front: [1, 2, 4, 5, 3]. Second pass: the smallest value of the rest is 2, which is already in place: [1, 2, 4, 5, 3].</div></details>
+    <details class="aa" data-item="sort | The array after each pass of selection sort"><summary>Answer</summary><div class="ans">First pass: the smallest value is 1, and it is swapped with the 5 at the front: [1, 2, 4, 5, 3]. Second pass: the smallest value of the rest is 2, which is already in place: [1, 2, 4, 5, 3].</div></details>
   </details></li>
   <li><details class="o"><summary>The array after each step of insertion sort</summary>
     <div class="qq">Run insertion sort on [3, 1, 2]. What is the array after each element is inserted?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The 1 is swapped with the 3 on its left: [1, 3, 2]. Then the 2 is swapped with the 3 on its left and stops, because 1 is smaller than 2: [1, 2, 3].</div></details>
+    <details class="aa" data-item="sort | The array after each step of insertion sort"><summary>Answer</summary><div class="ans">The 1 is swapped with the 3 on its left: [1, 3, 2]. Then the 2 is swapped with the 3 on its left and stops, because 1 is smaller than 2: [1, 2, 3].</div></details>
   </details></li>
   <li><details class="o"><summary>The result of merging two sorted arrays</summary>
     <div class="qq">Merge [2, 5, 9] and [3, 4, 10]. Which pairs of values are compared?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">2 and 3: copy 2. 5 and 3: copy 3. 5 and 4: copy 4. 5 and 10: copy 5. 9 and 10: copy 9. The first array is now empty, so copy 10. The result is [2, 3, 4, 5, 9, 10], after 5 comparisons.</div></details>
+    <details class="aa" data-item="sort | The result of merging two sorted arrays"><summary>Answer</summary><div class="ans">2 and 3: copy 2. 5 and 3: copy 3. 5 and 4: copy 4. 5 and 10: copy 5. 9 and 10: copy 9. The first array is now empty, so copy 10. The result is [2, 3, 4, 5, 9, 10], after 5 comparisons.</div></details>
   </details></li>
   <li><details class="o"><summary>The result of one partition step</summary>
     <div class="qq">Partition [6, 2, 9, 4, 7] around the pivot 6. Which elements end up on the left and on the right? At which index, counting from 0, does the 6 end up?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">2 and 4 end up on the left, and 9 and 7 end up on the right. The 6 ends up at index 2. The order inside each side depends on how the partition is written.</div></details>
+    <details class="aa" data-item="sort | The result of one partition step"><summary>Answer</summary><div class="ans">2 and 4 end up on the left, and 9 and 7 end up on the right. The 6 ends up at index 2. The order inside each side depends on how the partition is written.</div></details>
   </details></li>
   <li><details class="o"><summary>The elements that binary search compares</summary>
     <div class="qq">Run binary search on [1, 3, 5, 7, 9, 11, 13]. Which values are compared when you search for 11? Which are compared when you search for 4?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Searching for 11: compare with 7 (the middle), go right, compare with 11, found. That is 2 comparisons. Searching for 4: compare with 7, go left, compare with 3, go right, compare with 5, and nothing is left. That is 3 comparisons, and 4 is not in the array.</div></details>
+    <details class="aa" data-item="sort | The elements that binary search compares"><summary>Answer</summary><div class="ans">Searching for 11: compare with 7 (the middle), go right, compare with 11, found. That is 2 comparisons. Searching for 4: compare with 7, go left, compare with 3, go right, compare with 5, and nothing is left. That is 3 comparisons, and 4 is not in the array.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>How the choice of the pivot decides the running time</summary>
     <div class="qq">Quicksort always takes the first element as the pivot, and the input is already sorted. What happens? Which pivot is the best one?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The pivot is always the smallest element, so one side is empty and the other side has all the remaining elements. That gives n levels of partitioning and O(n²) time. The best pivot is the median, because it splits the array into two halves, which gives O(n log n). Taking the median of three elements (the first, the middle and the last) is a practical way to get a good pivot.</div></details>
+    <details class="aa" data-item="sort | How the choice of the pivot decides the running time"><summary>Answer</summary><div class="ans">The pivot is always the smallest element, so one side is empty and the other side has all the remaining elements. That gives n levels of partitioning and O(n²) time. The best pivot is the median, because it splits the array into two halves, which gives O(n log n). Taking the median of three elements (the first, the middle and the last) is a practical way to get a good pivot.</div></details>
   </details></li>
   <li><details class="o"><summary>Which sorting algorithm fits a described situation</summary>
     <div class="qq">Which sorting algorithm fits each situation? (a) A small array that is almost sorted. (b) A large array, the running time must be O(n log n) for every input, and extra memory is available. (c) A large array of values in random order, and memory is tight.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">(a) Insertion sort, which takes close to O(n) on an array that is almost sorted. (b) Merge sort, which takes O(n log n) for every input and needs a second array. (c) Quicksort with a good pivot rule such as the median of three: it takes O(n log n) on typical inputs and does not need a second array, but its worst case is O(n²).</div></details>
+    <details class="aa" data-item="sort | Which sorting algorithm fits a described situation"><summary>Answer</summary><div class="ans">(a) Insertion sort, which takes close to O(n) on an array that is almost sorted. (b) Merge sort, which takes O(n log n) for every input and needs a second array. (c) Quicksort with a good pivot rule such as the median of three: it takes O(n log n) on typical inputs and does not need a second array, but its worst case is O(n²).</div></details>
   </details></li>
 </ul>
 </div>
@@ -859,57 +882,57 @@ while i > 1:
 <ul>
   <li><details class="o"><summary>The BST property</summary>
     <div class="qq">State the BST property. A tree has the root 10, the root's left child is 5, the root's right child is 15, and the right child of 5 is 12. Is this tree a BST?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">In a BST, for every node, all keys in the left subtree are smaller than the node's key and all keys in the right subtree are larger. The tree is not a BST: 12 is in the left subtree of 10, and 12 is larger than 10. Comparing every node only with its own children is not enough.</div></details>
+    <details class="aa" data-item="trees | The BST property"><summary>Answer</summary><div class="ans">In a BST, for every node, all keys in the left subtree are smaller than the node's key and all keys in the right subtree are larger. The tree is not a BST: 12 is in the left subtree of 10, and 12 is larger than 10. Comparing every node only with its own children is not enough.</div></details>
   </details></li>
   <li><details class="o"><summary>What an AVL tree is</summary>
     <div class="qq">What is an AVL tree? What is a balance factor?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">An AVL tree is a BST that balances itself: for every node, the heights of the left subtree and the right subtree differ by at most 1. Each node keeps a balance factor, which is the difference between the heights of its two subtrees. After an insertion, the tree is rebalanced with rotations at the lowest node that became imbalanced.</div></details>
+    <details class="aa" data-item="trees | What an AVL tree is"><summary>Answer</summary><div class="ans">An AVL tree is a BST that balances itself: for every node, the heights of the left subtree and the right subtree differ by at most 1. Each node keeps a balance factor, which is the difference between the heights of its two subtrees. After an insertion, the tree is rebalanced with rotations at the lowest node that became imbalanced.</div></details>
   </details></li>
   <li><details class="o"><summary>The cost of search and insert in an AVL tree</summary>
     <div class="qq">What is the worst-case time of a search and of an insertion in an AVL tree with n keys? Why?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">O(log n) for both. The height of an AVL tree is always O(log n). A search walks down one path. An insertion is a BST insertion, followed by a constant amount of work for the rotations and for updating the balance factors along the path.</div></details>
+    <details class="aa" data-item="trees | The cost of search and insert in an AVL tree"><summary>Answer</summary><div class="ans">O(log n) for both. The height of an AVL tree is always O(log n). A search walks down one path. An insertion is a BST insertion, followed by a constant amount of work for the rotations and for updating the balance factors along the path.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>The tree that a sequence of insertions builds</summary>
     <div class="qq">Insert 50, 30, 70, 20, 40, 60 into an empty BST, in this order. Describe the tree.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">50 is the root. 30 is the left child of 50 and 70 is the right child of 50. 20 and 40 are the left child and the right child of 30. 60 is the left child of 70.</div></details>
+    <details class="aa" data-item="trees | The tree that a sequence of insertions builds"><summary>Answer</summary><div class="ans">50 is the root. 30 is the left child of 50 and 70 is the right child of 50. 20 and 40 are the left child and the right child of 30. 60 is the left child of 70.</div></details>
   </details></li>
   <li><details class="o"><summary>The tree after a node with two children is deleted</summary>
     <div class="qq">A BST has the root 50. The children of 50 are 30 and 70. The children of 30 are 20 and 40. The left child of 70 is 60. Delete 50. Which key takes its place?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">50 has two children, so it is replaced by the smallest key in its right subtree, which is 60. Then the old node of 60, which is a leaf, is deleted. The new root is 60, and its right child 70 has no children. (Replacing 50 with the largest key in its left subtree, 40, is also correct.)</div></details>
+    <details class="aa" data-item="trees | The tree after a node with two children is deleted"><summary>Answer</summary><div class="ans">50 has two children, so it is replaced by the smallest key in its right subtree, which is 60. Then the old node of 60, which is a leaf, is deleted. The new root is 60, and its right child 70 has no children. (Replacing 50 with the largest key in its left subtree, 40, is also correct.)</div></details>
   </details></li>
   <li><details class="o"><summary>The three traversals of a tree</summary>
     <div class="qq">A BST has the root 50. The children of 50 are 30 and 70. The children of 30 are 20 and 40. The left child of 70 is 60. Give its pre-order, in-order and post-order traversals.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Pre-order (node, left, right): 50, 30, 20, 40, 70, 60. In-order (left, node, right): 20, 30, 40, 50, 60, 70. Post-order (left, right, node): 20, 40, 30, 60, 70, 50. The in-order traversal of a BST always lists the keys in sorted order.</div></details>
+    <details class="aa" data-item="trees | The three traversals of a tree"><summary>Answer</summary><div class="ans">Pre-order (node, left, right): 50, 30, 20, 40, 70, 60. In-order (left, node, right): 20, 30, 40, 50, 60, 70. Post-order (left, right, node): 20, 40, 30, 60, 70, 50. The in-order traversal of a BST always lists the keys in sorted order.</div></details>
   </details></li>
   <li><details class="o"><summary>The BST that has a given pre-order traversal</summary>
     <div class="qq">The pre-order traversal of a BST is 8, 3, 1, 6, 10. Rebuild the tree.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The first key, 8, is the root. The keys smaller than 8 (3, 1, 6) form the left subtree, and 10 is the right child. Inside the left subtree, 3 is the root, 1 is its left child and 6 is its right child.</div></details>
+    <details class="aa" data-item="trees | The BST that has a given pre-order traversal"><summary>Answer</summary><div class="ans">The first key, 8, is the root. The keys smaller than 8 (3, 1, 6) form the left subtree, and 10 is the right child. Inside the left subtree, 3 is the root, 1 is its left child and 6 is its right child.</div></details>
   </details></li>
   <li><details class="o"><summary>The tree after an insertion that needs a single rotation</summary>
     <div class="qq">Insert 10, 20, 30 into an empty AVL tree, in this order. What happens after 30 is inserted?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Node 10 becomes imbalanced: its left subtree is empty and its right subtree has two levels. The new key is in the outer subtree (the right subtree of the right child), so one left rotation around 10 fixes it. The result: 20 is the root, 10 is its left child and 30 is its right child.</div></details>
+    <details class="aa" data-item="trees | The tree after an insertion that needs a single rotation"><summary>Answer</summary><div class="ans">Node 10 becomes imbalanced: its left subtree is empty and its right subtree has two levels. The new key is in the outer subtree (the right subtree of the right child), so one left rotation around 10 fixes it. The result: 20 is the root, 10 is its left child and 30 is its right child.</div></details>
   </details></li>
   <li><details class="o"><summary>The tree after an insertion that needs a double rotation</summary>
     <div class="qq">Insert 10, 30, 20 into an empty AVL tree, in this order. What happens after 20 is inserted?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Node 10 becomes imbalanced, and the new key is in the inner subtree (the left subtree of the right child). This needs a double rotation: a right rotation around 30, followed by a left rotation around 10. The result: 20 is the root, 10 is its left child and 30 is its right child.</div></details>
+    <details class="aa" data-item="trees | The tree after an insertion that needs a double rotation"><summary>Answer</summary><div class="ans">Node 10 becomes imbalanced, and the new key is in the inner subtree (the left subtree of the right child). This needs a double rotation: a right rotation around 30, followed by a left rotation around 10. The result: 20 is the root, 10 is its left child and 30 is its right child.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>Why the in-order traversal alone is not enough to rebuild a BST</summary>
     <div class="qq">Why can a BST be rebuilt from its pre-order traversal or from its post-order traversal, but not from its in-order traversal?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The in-order traversal of every BST with the same keys is the same sorted list, so it does not say which key was the root or what shape the tree had. The pre-order traversal starts with the root, and the post-order traversal ends with the root, and the BST property then splits the remaining keys into the left subtree and the right subtree.</div></details>
+    <details class="aa" data-item="trees | Why the in-order traversal alone is not enough to rebuild a BST"><summary>Answer</summary><div class="ans">The in-order traversal of every BST with the same keys is the same sorted list, so it does not say which key was the root or what shape the tree had. The pre-order traversal starts with the root, and the post-order traversal ends with the root, and the BST property then splits the remaining keys into the left subtree and the right subtree.</div></details>
   </details></li>
   <li><details class="o"><summary>How the order of insertions decides the shape and the speed of a BST</summary>
     <div class="qq">Insert 1, 2, 3, 4, 5 into an empty BST, in this order. What does the tree look like, and how long does a search take?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Every key becomes the right child of the key before it, so the tree is a chain, like a linked list. Its height is 4, which is n − 1, and a search takes O(n). The operations of a BST take time proportional to its height, so they take O(log n) only when the tree is balanced.</div></details>
+    <details class="aa" data-item="trees | How the order of insertions decides the shape and the speed of a BST"><summary>Answer</summary><div class="ans">Every key becomes the right child of the key before it, so the tree is a chain, like a linked list. Its height is 4, which is n − 1, and a search takes O(n). The operations of a BST take time proportional to its height, so they take O(log n) only when the tree is balanced.</div></details>
   </details></li>
   <li><details class="o"><summary>Why a range search takes O(log n + k) time</summary>
     <div class="qq">An AVL tree holds n keys. A range search reports all k keys between lo and hi. Why does it take O(log n + k) time and not O(n) time?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The search skips every subtree that lies completely outside the range: at a node whose key is smaller than lo it does not go left, and at a node whose key is larger than hi it does not go right. It follows two paths down the tree, which costs O(log n), and apart from those paths it visits only nodes whose keys it reports, which costs O(k).</div></details>
+    <details class="aa" data-item="trees | Why a range search takes O(log n + k) time"><summary>Answer</summary><div class="ans">The search skips every subtree that lies completely outside the range: at a node whose key is smaller than lo it does not go left, and at a node whose key is larger than hi it does not go right. It follows two paths down the tree, which costs O(log n), and apart from those paths it visits only nodes whose keys it reports, which costs O(k).</div></details>
   </details></li>
 </ul>
 </div>
@@ -931,55 +954,185 @@ while i > 1:
 <ul>
   <li><details class="o"><summary>How a priority queue differs from an ordinary queue</summary>
     <div class="qq">How is a priority queue different from an ordinary queue? Which algorithm of this course uses a priority queue?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">An ordinary queue removes the element that was inserted first (FIFO). A priority queue always removes the element with the highest priority, whatever the order of insertion was. Dijkstra's algorithm uses a priority queue (a min-heap) in which the priority of a vertex is its est value.</div></details>
+    <details class="aa" data-item="heaps | How a priority queue differs from an ordinary queue"><summary>Answer</summary><div class="ans">An ordinary queue removes the element that was inserted first (FIFO). A priority queue always removes the element with the highest priority, whatever the order of insertion was. Dijkstra's algorithm uses a priority queue (a min-heap) in which the priority of a vertex is its est value.</div></details>
   </details></li>
   <li><details class="o"><summary>The two properties of a binary min-heap</summary>
     <div class="qq">Which two properties make a binary tree a min-heap?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The ordering property: every parent is smaller than or equal to its children, so the smallest value is at the root. The shape property: the tree is complete, which means that every level is full except possibly the last level, and the last level is filled from left to right without gaps.</div></details>
+    <details class="aa" data-item="heaps | The two properties of a binary min-heap"><summary>Answer</summary><div class="ans">The ordering property: every parent is smaller than or equal to its children, so the smallest value is at the root. The shape property: the tree is complete, which means that every level is full except possibly the last level, and the last level is filled from left to right without gaps.</div></details>
   </details></li>
   <li><details class="o"><summary>The cost of the heap operations</summary>
     <div class="qq">What is the cost of find-min, insert and extract-min in a heap with n elements? Why?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">find-min takes O(1), because the smallest value is at the root. insert and extract-min take O(log n): the element moves along one path between a leaf and the root, and a complete tree with n nodes has a height of about log₂ n.</div></details>
+    <details class="aa" data-item="heaps | The cost of the heap operations"><summary>Answer</summary><div class="ans">find-min takes O(1), because the smallest value is at the root. insert and extract-min take O(log n): the element moves along one path between a leaf and the root, and a complete tree with n nodes has a height of about log₂ n.</div></details>
   </details></li>
 </ul>
 <h4>Calculate</h4>
 <ul>
   <li><details class="o"><summary>Whether an array is a min-heap</summary>
     <div class="qq">A heap is stored in an array from index 1. Is [–, 2, 5, 3, 9, 6] a min-heap? Is [–, 2, 5, 3, 4, 6] a min-heap? (The – marks the unused index 0.)</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The first array is a min-heap: 2 is smaller than its children 5 and 3, and 5 is smaller than its children 9 and 6. The second array is not: the 4 at index 4 is smaller than its parent, the 5 at index 2.</div></details>
+    <details class="aa" data-item="heaps | Whether an array is a min-heap"><summary>Answer</summary><div class="ans">The first array is a min-heap: 2 is smaller than its children 5 and 3, and 5 is smaller than its children 9 and 6. The second array is not: the 4 at index 4 is smaller than its parent, the 5 at index 2.</div></details>
   </details></li>
   <li><details class="o"><summary>The indexes of the children and of the parent of a node</summary>
     <div class="qq">A heap is stored in an array from index 1. For the node at index 5: at which indexes are its children, and at which index is its parent?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Its children are at indexes 2 · 5 = 10 and 2 · 5 + 1 = 11, if those positions are in use. Its parent is at index 5/2 rounded down, which is 2. The node at index 1 is the root and has no parent.</div></details>
+    <details class="aa" data-item="heaps | The indexes of the children and of the parent of a node"><summary>Answer</summary><div class="ans">Its children are at indexes 2 · 5 = 10 and 2 · 5 + 1 = 11, if those positions are in use. Its parent is at index 5/2 rounded down, which is 2. The node at index 1 is the root and has no parent.</div></details>
   </details></li>
   <li><details class="o"><summary>The heap after an insertion</summary>
     <div class="qq">Insert 1 into the min-heap [–, 2, 5, 3, 9, 6]. Show the array after each swap.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">Put 1 at the next free position, index 6: [–, 2, 5, 3, 9, 6, 1]. Its parent is the 3 at index 3, which is larger, so swap: [–, 2, 5, 1, 9, 6, 3]. Its parent is now the 2 at index 1, which is larger, so swap: [–, 1, 5, 2, 9, 6, 3]. The 1 is at the root, so it stops.</div></details>
+    <details class="aa" data-item="heaps | The heap after an insertion"><summary>Answer</summary><div class="ans">Put 1 at the next free position, index 6: [–, 2, 5, 3, 9, 6, 1]. Its parent is the 3 at index 3, which is larger, so swap: [–, 2, 5, 1, 9, 6, 3]. Its parent is now the 2 at index 1, which is larger, so swap: [–, 1, 5, 2, 9, 6, 3]. The 1 is at the root, so it stops.</div></details>
   </details></li>
   <li><details class="o"><summary>The heap after extract-min</summary>
     <div class="qq">Run extract-min on the min-heap [–, 2, 5, 3, 9, 6]. Show the array afterwards.</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">extract-min returns 2. Move the last element, 6, to the root: [–, 6, 5, 3, 9]. Compare 6 with its smaller child, the 3 at index 3, and swap: [–, 3, 5, 6, 9]. The 6 at index 3 has no children, so it stops.</div></details>
+    <details class="aa" data-item="heaps | The heap after extract-min"><summary>Answer</summary><div class="ans">extract-min returns 2. Move the last element, 6, to the root: [–, 6, 5, 3, 9]. Compare 6 with its smaller child, the 3 at index 3, and swap: [–, 3, 5, 6, 9]. The 6 at index 3 has no children, so it stops.</div></details>
   </details></li>
 </ul>
 <h4>Reason about</h4>
 <ul>
   <li><details class="o"><summary>What a heap can and cannot find quickly, compared with a BST</summary>
     <div class="qq">Where can the largest key of a min-heap be? Can a heap find an arbitrary key in O(log n)?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">The largest key is in some leaf, and the heap does not say which one. A heap orders only parents against children, and it says nothing about left against right. Finding an arbitrary key can mean looking at every node, which takes O(n). A BST orders left, parent and right, so it supports search, sorted order and range search. A heap is for getting the smallest value (or, in a max-heap, the largest value) quickly.</div></details>
+    <details class="aa" data-item="heaps | What a heap can and cannot find quickly, compared with a BST"><summary>Answer</summary><div class="ans">The largest key is in some leaf, and the heap does not say which one. A heap orders only parents against children, and it says nothing about left against right. Finding an arbitrary key can mean looking at every node, which takes O(n). A BST orders left, parent and right, so it supports search, sorted order and range search. A heap is for getting the smallest value (or, in a max-heap, the largest value) quickly.</div></details>
   </details></li>
   <li><details class="o"><summary>Why a heap can live in an array without pointers</summary>
     <div class="qq">Why can a binary heap be stored in an array without any pointers, while a BST usually cannot?</div>
-    <details class="aa"><summary>Answer</summary><div class="ans">A heap is always a complete tree, so the array has no gaps, and the position of every child and parent follows from index arithmetic. That saves the memory for pointers and gives quick lookup by index. A BST can have any shape, so an array for it would have unused gaps.</div></details>
+    <details class="aa" data-item="heaps | Why a heap can live in an array without pointers"><summary>Answer</summary><div class="ans">A heap is always a complete tree, so the array has no gaps, and the position of every child and parent follows from index arithmetic. That saves the memory for pointers and gives quick lookup by index. A BST can have any shape, so an array for it would have unused gaps.</div></details>
   </details></li>
 </ul>
 </div>
 </details>
 
+<section class="pagefb screen-only" id="pagefb">
+  <h2>Was this study guide useful?</h2>
+  <div class="fb">
+    <button type="button" data-v="yes">👍 Yes</button>
+    <button type="button" data-v="no">👎 Not really</button>
+    <span class="fbmsg"></span>
+  </div>
+  <textarea id="fbtext" maxlength="1000" placeholder="Optional: what would make it more useful? If something looks wrong or differs from class, you can also say so here." aria-label="Optional comment"></textarea>
+  <button type="button" id="fbsend">Send comment</button> <span class="fbmsg" id="fbsent"></span>
+  <p class="fineprint">This page counts anonymous visits and clicks so your instructor can see what is useful. No names are collected. Comments and mistake reports are anonymous too, so your instructor cannot reply to them; if you need an answer, email your instructor.</p>
+</section>
 <p class="fineprint screen-only">CSE 101 / CSE 101P, Fall 2026. Practice questions do not print; the printed page lists the topics and outcomes only.</p>
 <script>
+  // Anonymous visit and feedback logging: one row per event in the same Google Form as the CSE 140 study guide.
+  // Every row from this page has an item that starts with "CSE101 | ".
+  var LOG = {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSd5r2tcS2NHD-__5nA_Uzrk3MWWWFxD4EyC7APmt5WO6Q91Dg/formResponse',
+    event: 'entry.830545699', item: 'entry.1775679612', visitor: 'entry.1074988744', comment: 'entry.724659557'
+  };
+  var COURSE = 'CSE101 | ';
+  var LOG_TEST = location.hash === '#logtest';                                   // marks rows as test-...
+  var LOG_ON = /(^|\.)github\.io$/.test(location.hostname) || LOG_TEST;          // off for local copies and PDFs
+
+  var bulkUntil = 0;
   function setAll(selector, open) {
+    bulkUntil = Date.now() + 800;   // opening everything at once is not logged answer by answer
     document.querySelectorAll(selector).forEach(function (d) { d.open = open; });
   }
+
+  var VISITOR = null;
+  function store(key, value) {
+    try {
+      if (value === undefined) { return localStorage.getItem(key); }
+      localStorage.setItem(key, value);
+    } catch (e) {}
+    return null;
+  }
+  function visitorId() {
+    if (!VISITOR) { VISITOR = store('cse101sg-visitor'); }
+    if (!VISITOR) { VISITOR = 'v-' + Math.random().toString(36).slice(2, 10); store('cse101sg-visitor', VISITOR); }
+    return VISITOR;
+  }
+  function logEvent(event, item, comment) {
+    if (!LOG_ON) { return; }
+    try {
+      var d = new URLSearchParams();
+      d.append(LOG.event, (LOG_TEST ? 'test-' : '') + event);
+      d.append(LOG.item, COURSE + (item || 'page'));
+      d.append(LOG.visitor, visitorId());
+      d.append(LOG.comment, comment || '-');        // the form requires every field
+      fetch(LOG.url, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
+  // Under every answer: thumbs up, thumbs down, and a button to report a mistake in that question or answer
+  document.querySelectorAll('details.aa').forEach(function (aa) {
+    var label = aa.getAttribute('data-item'), key = 'cse101sg-vote-' + label, seen = false;
+    var box = document.createElement('div');
+    box.className = 'fb';
+    box.innerHTML = '<span>Was this question helpful?</span>' +
+      '<button type="button" class="vote" data-v="up" aria-label="Helpful">👍</button>' +
+      '<button type="button" class="vote" data-v="down" aria-label="Not helpful">👎</button>' +
+      '<span class="fbmsg"></span>' +
+      '<button type="button" class="report">Report a mistake</button>' +
+      '<span class="reportbox" hidden><input type="text" maxlength="500" ' +
+      'placeholder="What looks wrong, or differs from class?" aria-label="What looks wrong, or differs from class?">' +
+      '<button type="button" class="send">Send</button></span>' +
+      '<span class="sentmsg"></span>';
+    aa.appendChild(box);
+    var votes = box.querySelectorAll('button.vote'), reportBox = box.querySelector('.reportbox');
+    var input = box.querySelector('input'), sent = box.querySelector('.sentmsg');
+    function mark(v) {
+      votes.forEach(function (b) { b.disabled = true; b.classList.toggle('chosen', b.getAttribute('data-v') === v); });
+      box.querySelector('.fbmsg').textContent = 'Thanks!';
+    }
+    var earlier = store(key);
+    if (earlier) { mark(earlier); }
+    votes.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        store(key, v); mark(v);
+        logEvent(v === 'up' ? 'helpful' : 'not-helpful', label);
+      });
+    });
+    box.querySelector('button.report').addEventListener('click', function () {
+      reportBox.hidden = !reportBox.hidden;
+      sent.textContent = '';
+      if (!reportBox.hidden) { input.focus(); }
+    });
+    function sendReport() {
+      var text = input.value.replace(/\s+/g, ' ').trim();
+      if (!text) { return; }
+      logEvent('mistake-report', label, text.slice(0, 500));
+      input.value = '';
+      reportBox.hidden = true;
+      sent.textContent = LOG_ON ? 'Sent. Thank you!' : 'Not sent: reports work only on the course website.';
+    }
+    box.querySelector('button.send').addEventListener('click', sendReport);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { sendReport(); } });
+    aa.addEventListener('toggle', function () {
+      if (aa.open && !seen && Date.now() > bulkUntil) { seen = true; logEvent('answer-opened', label); }
+    });
+  });
+
+  // One question about the whole page, with an optional comment
+  (function () {
+    var box = document.getElementById('pagefb');
+    if (!box) { return; }
+    var buttons = box.querySelectorAll('.fb button'), msg = box.querySelector('.fb .fbmsg');
+    function mark(v) {
+      buttons.forEach(function (b) { b.disabled = true; b.classList.toggle('chosen', b.getAttribute('data-v') === v); });
+      msg.textContent = 'Thanks!';
+    }
+    var earlier = store('cse101sg-page-vote');
+    if (earlier) { mark(earlier); }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-v');
+        store('cse101sg-page-vote', v); mark(v);
+        logEvent(v === 'yes' ? 'page-useful' : 'page-not-useful', 'page');
+      });
+    });
+    document.getElementById('fbsend').addEventListener('click', function () {
+      var t = document.getElementById('fbtext'), text = t.value.replace(/\s+/g, ' ').trim();
+      if (!text) { return; }
+      logEvent('comment', 'page', text.slice(0, 1000));
+      t.value = '';
+      document.getElementById('fbsent').textContent =
+        LOG_ON ? 'Sent. Thank you!' : 'Not sent: comments work only on the course website.';
+    });
+  })();
+
+  // One row per page load; the comment says which site the visitor came from, if the browser tells us
+  logEvent('visit', 'page', document.referrer ? 'from ' + document.referrer.split('/')[2] : '-');
+
   // Printing shows every section, even the sections that are folded on screen
   window.addEventListener('beforeprint', function () { setAll('details.sec', true); });
   // A jump link unfolds its section before scrolling to it
