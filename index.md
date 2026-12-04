@@ -4,7 +4,7 @@ subtitle: "University of California, Santa Cruz"
 ---
 
 **************************************************
-### | [Learning Outcomes](#learning-outcomes) | [Slides](#slides) | [Worksheets](#worksheets) |
+### | [Learning Outcomes](#learning-outcomes) | [Slides](#slides) | [Worksheets](#worksheets) | [Final Exam Study Guide](final-study-guide.html) |
 
 **************************************************
 <div class="hero">
